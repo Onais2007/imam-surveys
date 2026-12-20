@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>استبانة رضا المعلمين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* التخطيط: ترويسة بالهوية، ثم رسالة اللجنة، ثم المحاور السبعة بطاقةً بطاقة مع شريط تقدم ثابت، ثم الأسئلة المفتوحة والبيانات العامة والإرسال */
+:root{
+  --navy:#0F4C68; --teal:#0E6B6B; --teal2:#2E9E86; --amber:#E8A400; --coral:#E0674A;
+  --bg:#F3F7F6; --card:#FFFFFF; --ink:#1B2A2A; --mute:#5B6B6A; --line:#D5E3E0; --tint:#E4F1EE; --warn:#FFF6E3; --warnb:#E9C877; --bad:#B42318;
+  --a5:#0E6B6B; --a4:#2E9E86; --a3:#8A9A98; --a2:#E0884A; --a1:#C2513A;
+  --kufi:"Noto Kufi Arabic","Segoe UI","Tahoma",sans-serif; --naskh:"Noto Naskh Arabic","Traditional Arabic","Tahoma",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A1C; --card:#15262A; --ink:#E4EEEC; --mute:#9FB4B1; --line:#25403F; --tint:#183532; --warn:#2D2615; --warnb:#7A6326; --bad:#F0928A;
+  --teal:#3FB59B; --teal2:#5CC8AE; --navy:#7FC0DA; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1C; --card:#15262A; --ink:#E4EEEC; --mute:#9FB4B1; --line:#25403F; --tint:#183532; --warn:#2D2615; --warnb:#7A6326; --bad:#F0928A; --teal:#3FB59B; --teal2:#5CC8AE; --navy:#7FC0DA; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--naskh);font-size:16px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-block:0 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,button,.kufi{font-family:var(--kufi)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+
+.hero{background:linear-gradient(135deg,#0F4C68 0%,#0E6B6B 55%,#2E9E86 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.10) 0 2px,transparent 3px) 0 0/38px 38px;pointer-events:none}
+.hero .wrap{padding-block:22px 28px;position:relative;z-index:1}
+.logos{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logos span{background:#fff;border-radius:12px;padding:6px 10px;display:inline-flex}
+.logos img{height:44px;width:auto}
+.hero h1{font-size:clamp(23px,4.6vw,32px);margin:18px 0 4px;line-height:1.4;text-wrap:balance}
+.hero p{margin:0;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts b{font-family:var(--kufi);font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:3px 12px;font-weight:600}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(14,60,70,.08)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+.bar .wrap{padding-block:10px;display:flex;align-items:center;gap:12px}
+.track{flex:1;height:10px;border-radius:10px;background:var(--tint);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:10px;transition:width .3s}
+.bar .t{font-family:var(--kufi);font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.panel h2{font-size:18px;margin:0 0 10px;color:var(--teal)}
+.letter p{margin:0 0 8px}
+.letter .sig{font-family:var(--kufi);color:var(--teal);font-weight:700;margin:6px 0 0}
+.shield{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.shield svg{flex:none;width:26px;height:26px;color:var(--teal)}
+.legend{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.legend span{font-family:var(--kufi);font-size:11.5px;text-align:center;border-radius:8px;padding:5px 2px;color:#fff;line-height:1.4}
+
+.axis{margin-top:30px}
+.axh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.axh .num{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--kufi);font-weight:700;font-size:18px;flex:none}
+:root[data-theme="dark"] .axh .num{color:#0E1A1C}
+.axh h3{margin:0;font-size:18px;line-height:1.4}
+.axh .cnt{margin-inline-start:auto;font-family:var(--kufi);font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:border-color .2s}
+.q.ok{border-color:color-mix(in srgb,var(--teal2) 55%,var(--line))}
+.q.miss{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 15%,transparent)}
+.q .top{display:flex;gap:12px;align-items:flex-start}
+.q .no{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--kufi);font-weight:700;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.q.ok .no{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.q .txt{flex:1;min-width:0;font-size:17px;font-weight:600;line-height:1.7}
+.opts{display:grid;grid-template-columns:repeat(5,1fr) 1.1fr;gap:6px;margin-top:12px}
+.opts button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:4px 4px;font-size:13px;font-weight:600;line-height:1.35}
+.opts button:hover{border-color:var(--teal2)}
+.opts button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.opts button[data-v="5"][aria-pressed="true"]{background:var(--a5)}.opts button[data-v="4"][aria-pressed="true"]{background:var(--a4)}
+.opts button[data-v="3"][aria-pressed="true"]{background:var(--a3)}.opts button[data-v="2"][aria-pressed="true"]{background:var(--a2)}
+.opts button[data-v="1"][aria-pressed="true"]{background:var(--a1)}
+.opts button.na{border-style:dashed;color:var(--mute)}
+.opts button.na[aria-pressed="true"]{background:var(--mute);color:#fff}
+
+label.f{display:flex;flex-direction:column;gap:6px;font-family:var(--kufi);font-size:14px;margin-bottom:14px}
+textarea{font:inherit;font-family:var(--naskh);font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;resize:vertical;min-height:70px}
+textarea:focus{border-color:var(--teal2);outline:none}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.choice button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;padding:6px 14px;font-size:14px}
+.choice button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qt{font-family:var(--kufi);font-size:14px;font-weight:600}
+.note{font-size:13.5px;color:var(--mute)}
+
+.send{background:linear-gradient(160deg,var(--card),var(--tint))}
+.missing{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.missing a{font-family:var(--kufi);font-size:12px;text-decoration:none;background:var(--warn);border:1px solid var(--warnb);color:var(--ink);border-radius:20px;padding:1px 10px}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:700;background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sec{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.done{text-align:center;padding:40px 20px}
+.done svg{width:72px;height:72px;color:var(--teal2)}
+.done h2{font-size:24px;margin:10px 0}
+.foot{text-align:center;font-size:13px;color:var(--mute);margin-top:30px}
+@media (max-width:620px){
+  .opts{grid-template-columns:repeat(5,1fr)}
+  .opts button.na{grid-column:1/-1}
+  .opts button{font-size:12px}
+  .legend{grid-template-columns:repeat(3,1fr)}
+  .q .txt{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="logos"><span><img src="moe.png" alt="وزارة التعليم"></span><span><img src="school.png" alt="شعار ثانوية الإمام محمد بن سعود"></span></div>
+  <h1>استبانة رضا المعلمين عن بيئة المدرسة</h1>
+  <p>ثانوية الإمام محمد بن سعود · لجنة التميز · 1448هـ</p>
+  <div class="facts"><b>بلا اسم</b><b>46 عبارة و3 أسئلة مفتوحة</b><b>نحو 12 دقيقة</b><b>الإصدار 1</b></div>
+</div></header>
+
+<div id="already" class="wrap" hidden>
+  <section class="panel done">
+    <h2>سبق إرسال استجابة من هذا الجهاز</h2>
+    <p>شكرًا لك. إن كان هذا الجهاز مشتركًا ولم تُجب أنت بعد، فابدأ استجابة جديدة.</p>
+    <button class="btn sec" id="again" type="button">ابدأ استجابة جديدة</button>
+  </section>
+</div>
+
+<div id="app">
+<div class="bar"><div class="wrap"><div class="track" aria-hidden="true"><i id="fill"></i></div><span class="t" id="progT">0 / 46</span></div></div>
+<main class="wrap">
+  <section class="panel letter" id="intro"></section>
+  <div id="axes"></div>
+  <section class="panel" id="openSec"><h2>أسئلة مفتوحة <span class="note">(اختيارية)</span></h2><div id="open"></div></section>
+  <section class="panel" id="demoSec"><h2>بيانات عامة <span class="note">(اختيارية)</span></h2><div id="demo"></div><p class="note" id="demoNote"></p></section>
+  <section class="panel send" id="send">
+    <h2>الإرسال</h2>
+    <div id="missWrap"></div>
+    <button class="btn" id="sendBtn" type="button">أرسل استجابتي</button>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p class="note">بعد الإرسال لا يمكن تعديل الاستجابة. وما أدخلته محفوظ على جهازك حتى ترسله.</p>
+  </section>
+  <p class="foot">لجنة التميز · ثانوية الإمام محمد بن سعود</p>
+</main>
+</div>
+
+<div id="thanks" class="wrap" hidden>
+  <section class="panel done">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+    <h2>وصلت استجابتك، شكرًا لك</h2>
+    <p>ستُعلن لجنة التميز النتائج العامة والقرارات المبنية عليها.</p>
+  </section>
+</div>
+
+<script>
+const D = {"version": "1", "preface": ["زميلي المعلم، السلام عليكم ورحمة الله وبركاته،", "تهدف هذه الاستبانة إلى معرفة رأيك في بيئة العمل التي توفرها المدرسة، لنحدد بدقة ما يحتاج إلى تحسين، ونبني عليه قرارات فعلية.", "الاستبانة بلا اسم، ولا تُجمع فيها بيانات تكشف هويتك، ولن تُعرض نتائج أي فئة يقل عدد أفرادها عن خمسة. ويستغرق إكمالها نحو اثنتي عشرة دقيقة.", "اختر لكل عبارة ما يعبّر عن تجربتك الفعلية خلال هذا الفصل، واختر «لا ينطبق / لا أعرف» إن لم تكن لك تجربة بموضوع العبارة.", "ستُعرض عليكم النتائج العامة والقرارات المتخذة بناءً عليها. شكرًا لوقتك وصراحتك.", "لجنة التميز"], "scale": ["موافق بشدة", "موافق", "محايد", "غير موافق", "غير موافق بشدة", "لا ينطبق / لا أعرف"], "axes": ["الرضا العام", "القيادة والتواصل والعدالة", "العبء الإداري وتنظيم العمل", "التطوير المهني", "تقييم الأداء الوظيفي", "البيئة والموارد", "دعم العمل مع الطلاب"], "items": [[1, "أنا راضٍ بشكل عام عن عملي في هذه المدرسة."], [1, "أشعر بالانتماء إلى هذه المدرسة."], [1, "أنصح زميلًا معلمًا بالعمل في هذه المدرسة."], [1, "أرغب في الاستمرار بالعمل في هذه المدرسة العام القادم."], [2, "تصلني المعلومات والتعاميم التي تخص عملي في وقت يسمح لي بالاستعداد."], [2, "قنوات التواصل الرسمية في المدرسة واضحة، وأعرف أين أجد ما أحتاجه."], [2, "أستطيع إبداء رأي مخالف لرأي الإدارة دون أن أخشى أثرًا سلبيًا."], [2, "تُؤخذ آراء المعلمين في الاعتبار عند اتخاذ القرارات التي تمس عملهم."], [2, "توزيع التكاليف والأعمال الإضافية بين المعلمين عادل."], [2, "يتعامل معي قادة المدرسة باحترام."], [2, "تسود الثقة بين منسوبي المدرسة."], [2, "تهدف المساءلة في المدرسة إلى التحسين لا إلى اللوم."], [2, "يُقدَّر الجهد المتميز للمعلمين بشكل معلن وعادل."], [3, "المهام الإدارية المطلوبة مني تتناسب مع فائدتها."], [3, "لا يُطلب مني إدخال البيانات نفسها أكثر من مرة."], [3, "أعرف بوضوح ممن أستلم المهام المسندة إليّ ولمن أسلّمها."], [3, "أعرف الموعد المتوقع لإنجاز المهام التي تُسند إليّ."], [3, "تنتهي الاجتماعات التي أحضرها بقرارات واضحة."], [3, "يكفي وقت الدوام لإنجاز معظم المهام المطلوبة مني."], [4, "شاركتُ في تحديد احتياجاتي التدريبية هذا العام."], [4, "ترتبط برامج التطوير المهني التي حضرتها هذا الفصل باحتياجي الفعلي."], [4, "أستطيع تطبيق ما تعلمته في برامج التطوير داخل فصلي."], [4, "أجد دعمًا من المدرسة في متطلبات الرخصة المهنية."], [4, "أُتيحت لي هذا الفصل فرصة لتبادل الزيارات الصفية مع زملائي."], [4, "تفيدني مجتمعات التعلم المهنية في المدرسة في تحسين تدريسي."], [4, "يتوفر لي وقت ضمن الجدول المدرسي للتطوير المهني."], [5, "معايير تقييم أدائي الوظيفي واضحة لي قبل بدء التقييم."], [5, "يُبنى تقييم أدائي على شواهد موضوعية."], [5, "تلقيت تغذية راجعة على أدائي تساعدني على التحسن."], [5, "تُناقَش معي نتيجة تقييم أدائي."], [5, "أعرف الإجراء المتبع إن لم أقتنع بنتيجة تقييمي."], [6, "الفصل الذي أدرّس فيه مناسب للتعلم من حيث المساحة والتهوية والإضاءة."], [6, "تعمل التقنية في الفصل (جهاز العرض والشبكة) حين أحتاجها."], [6, "أحصل على الأدوات والمواد التعليمية التي أحتاجها في وقت مناسب."], [6, "المختبرات ومصادر التعلم متاحة لي حين أحتاجها لدروسي."], [6, "تُعالَج طلبات الصيانة التي أرفعها في وقت معقول."], [6, "مرافق المدرسة نظيفة بشكل مستمر."], [6, "يتوفر للمعلمين مكان مناسب للعمل والتحضير."], [6, "أعرف إجراءات الإخلاء والطوارئ في المدرسة."], [7, "أجد دعمًا من الإدارة حين أحيل مشكلة سلوكية."], [7, "تُطبَّق قواعد السلوك والانضباط على الطلاب بشكل متسق."], [7, "يستجيب التوجيه الطلابي للحالات التي أحيلها في وقت مناسب."], [7, "أُبلَّغ بما تمّ في الحالات التي أحيلها."], [7, "أجد دعمًا عند تنفيذ الأنشطة الطلابية المكلّف بها."], [7, "تتوفر لي وسيلة فعّالة للتواصل مع أولياء أمور طلابي."], [7, "أستطيع الاطلاع على المعلومات التي تساعدني في التعامل مع طلابي (الصحية والسلوكية والتحصيلية)."]], "open": ["ما أكبر عائق يواجهك في عملك بالمدرسة هذا الفصل؟", "اذكر اقتراحًا واحدًا على الأقل يمكن للمدرسة تنفيذه خلال شهر ليُحسّن بيئة عملك.", "هل لديك ملاحظة أخرى تودّ أن تصل إلى إدارة المدرسة؟"], "demo": [["سنوات الخبرة في التدريس", ["أقل من 5 سنوات", "من 5 إلى 15 سنة", "أكثر من 15 سنة"]], ["سنوات العمل في هذه المدرسة", ["سنتان فأقل", "أكثر من سنتين"]]], "demoNote": "لا يُسأل عن التخصص أو المادة أو العمر؛ لأن الجمع بينها في مدرسة بحجم مدرستنا يكشف هوية المجيب."};
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyp4xUPmk7GrTsY3hWA07_ykDr-gcP6QHPDhU0WTck9__VnaGRzJAWomn2m3O6rtYVLfQ/exec";
+const KEY = 'teachers-survey-v1-draft', SENT = 'teachers-survey-v1-sent';
+const VAL = [['5',0],['4',1],['3',2],['2',3],['1',4],['NA',5]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S = {a:{}, o:['','',''], x:'', y:''};
+try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); if(o && o.a) S = Object.assign(S, o); } }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+let sentBefore = false; try{ sentBefore = localStorage.getItem(SENT) === '1'; }catch(e){}
+if(sentBefore){ $('#already').hidden = false; $('#app').hidden = true; }
+$('#again').addEventListener('click', ()=>{ try{ localStorage.removeItem(SENT); localStorage.removeItem(KEY); }catch(e){} location.reload(); });
+
+/* الرسالة والمفتاح */
+const pf = D.preface;
+$('#intro').innerHTML = `<h2>رسالة إلى المعلم</h2>${pf.slice(0,-1).map((p,i)=>`<p>${i===0?'<b>':''}${esc(p)}${i===0?'</b>':''}</p>`).join('')}<p class="sig">${esc(pf[pf.length-1])}</p>
+ <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>لا تطلب الصفحة اسمك ولا بريدك، ولا تسجّل وقت الإرسال إلا باليوم. وتصل إجاباتك إلى جدول لا يطّلع عليه إلا لجنة التميز.</span></div>
+ <div class="legend">${D.scale.map((s,i)=>`<span style="background:var(--${['a5','a4','a3','a2','a1','mute'][i]})">${esc(s)}</span>`).join('')}</div>`;
+
+/* البنود */
+let html='', n=0;
+D.axes.forEach((a,ai)=>{
+  const its = D.items.filter(it=>it[0]===ai+1);
+  html += `<section class="axis" id="ax${ai+1}"><div class="axh"><div class="num">${ai+1}</div><h3>${esc(a)}</h3><div class="cnt" id="axc${ai+1}"></div></div>`;
+  its.forEach(it=>{ n++; const i=n;
+    html += `<article class="q" id="q${i}" data-i="${i}"><div class="top"><div class="no">${i}</div><div class="txt" id="t${i}">${esc(it[1])}</div></div>
+      <div class="opts" role="radiogroup" aria-labelledby="t${i}">${VAL.map(([v,k])=>`<button type="button" role="radio" data-v="${v}" class="${v==='NA'?'na':''}" aria-pressed="false" aria-checked="false">${esc(D.scale[k])}</button>`).join('')}</div></article>`; });
+  html += '</section>';
+});
+$('#axes').innerHTML = html;
+const TOT = D.items.length;
+function paint(i){ const v=S.a[i]; const q=$('#q'+i);
+  q.querySelectorAll('.opts button').forEach(b=>{ const on=b.dataset.v===v; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
+  q.classList.toggle('ok', !!v); if(v) q.classList.remove('miss'); }
+function progress(){ const k=Object.keys(S.a).filter(i=>S.a[i]).length;
+  $('#fill').style.width = (k/TOT*100)+'%'; $('#progT').textContent = `${k} / ${TOT}`;
+  let m=0; D.axes.forEach((a,ai)=>{ const ids=D.items.filter(it=>it[0]===ai+1).map(()=>++m); $('#axc'+(ai+1)).textContent = `${ids.filter(i=>S.a[i]).length} / ${ids.length}`; }); }
+document.querySelectorAll('.q').forEach(q=>{ const i=+q.dataset.i;
+  q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{ S.a[i]=b.dataset.v; save(); paint(i); progress(); }));
+  paint(i); });
+progress();
+
+/* الأسئلة المفتوحة والبيانات العامة */
+$('#open').innerHTML = D.open.map((q,k)=>`<label class="f" for="o${k}">${k+1}. ${esc(q)}<textarea id="o${k}" maxlength="1500"></textarea></label>`).join('');
+D.open.forEach((q,k)=>{ const el=$('#o'+k); el.value=S.o[k]||''; el.addEventListener('input',()=>{ S.o[k]=el.value; save(); }); });
+const DK=['x','y'];
+$('#demo').innerHTML = D.demo.map(([q,opts],k)=>`<div class="qt">${esc(q)}</div><div class="choice" data-k="${DK[k]}" role="radiogroup">${opts.map(o=>`<button type="button" role="radio" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('');
+document.querySelectorAll('.choice').forEach(g=>{ const k=g.dataset.k;
+  const pt=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===S[k]));
+  g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ S[k] = S[k]===b.dataset.v ? '' : b.dataset.v; save(); pt(); }));
+  pt(); });
+$('#demoNote').textContent = D.demoNote;
+
+/* الإرسال */
+function missing(){ const m=[]; for(let i=1;i<=TOT;i++) if(!S.a[i]) m.push(i); return m; }
+$('#sendBtn').addEventListener('click', async ()=>{
+  const m = missing(); $('#err').hidden = true;
+  if(m.length){ m.forEach(i=>$('#q'+i).classList.add('miss'));
+    $('#missWrap').innerHTML = `<p class="note" style="margin:0">بقيت ${m.length} عبارة بلا إجابة. اختر لكل منها ما يناسب، أو «لا ينطبق / لا أعرف». اضغط الرقم للانتقال إليها:</p><div class="missing">${m.map(i=>`<a href="#q${i}">${i}</a>`).join('')}</div>`;
+    $('#q'+m[0]).scrollIntoView({block:'center'}); return; }
+  $('#missWrap').innerHTML='';
+  if(!ENDPOINT || ENDPOINT.indexOf('__')===0){ $('#err').textContent='الصفحة لم تُربط بعد بجدول الاستجابات. أبلغ لجنة التميز.'; $('#err').hidden=false; return; }
+  const body = {v:D.version, a:Array.from({length:TOT},(_,k)=>S.a[k+1]), o:S.o.map(s=>(s||'').trim()), x:S.x, y:S.y};
+  const btn=$('#sendBtn'); btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+  try{
+    const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error||'refused');
+    try{ localStorage.setItem(SENT,'1'); localStorage.removeItem(KEY); }catch(e){}
+    $('#app').hidden=true; $('#thanks').hidden=false; window.scrollTo(0,0);
+  }catch(e){
+    btn.disabled=false; btn.textContent='أرسل استجابتي';
+    $('#err').textContent='تعذّر الإرسال. تأكد من اتصالك بالإنترنت ثم أعد المحاولة؛ إجاباتك محفوظة على جهازك.'; $('#err').hidden=false;
+  }
+});
+</script>
+</body>
+</html>
