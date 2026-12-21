@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>استطلاع رأي المعلمين في الشعار الجديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* التخطيط: ترويسة بالهوية، رسالة اللجنة، ثم 1) ترتيب المقترحات الأربعة (بترتيب عرض عشوائي لكل مجيب) 2) سبب الاختيار الأول 3) مقترح غير مناسب 4) الشعار النصي 5) ملاحظة 6) بيانات عامة، ثم الإرسال */
+:root{
+  --navy:#0F4C68; --teal:#0E6B6B; --teal2:#2E9E86; --amber:#E8A400; --coral:#E0674A;
+  --bg:#F3F7F6; --card:#FFFFFF; --ink:#1B2A2A; --mute:#5B6B6A; --line:#D5E3E0; --tint:#E4F1EE; --warn:#FFF6E3; --warnb:#E9C877; --bad:#B42318;
+  --a5:#0E6B6B; --a4:#2E9E86; --a3:#8A9A98; --a2:#E0884A; --a1:#C2513A;
+  --kufi:"Noto Kufi Arabic","Segoe UI","Tahoma",sans-serif; --naskh:"Noto Naskh Arabic","Traditional Arabic","Tahoma",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1A1C; --card:#15262A; --ink:#E4EEEC; --mute:#9FB4B1; --line:#25403F; --tint:#183532; --warn:#2D2615; --warnb:#7A6326; --bad:#F0928A;
+  --teal:#3FB59B; --teal2:#5CC8AE; --navy:#7FC0DA; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--naskh);font-size:16px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-block:0 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,button,.kufi{font-family:var(--kufi)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+
+.hero{background:linear-gradient(135deg,#0F4C68 0%,#0E6B6B 55%,#2E9E86 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.10) 0 2px,transparent 3px) 0 0/38px 38px;pointer-events:none}
+.hero .wrap{padding-block:22px 28px;position:relative;z-index:1}
+.logos{display:flex;justify-content:flex-start;align-items:center;gap:12px}
+.logos img{height:58px;width:auto;display:block}
+.kicker{display:inline-block;margin-top:16px;background:#C9A04A;color:#13294B;font-weight:700;font-size:13.5px;border-radius:999px;padding:4px 14px;line-height:1.7}
+@media (max-width:480px){.kicker{font-size:12px;padding:4px 12px}.logos img{height:50px}}
+.hero h1{font-size:clamp(23px,4.6vw,32px);margin:10px 0 4px;line-height:1.4;text-wrap:balance}
+.hero p{margin:0;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts b{font-family:var(--kufi);font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:3px 12px;font-weight:600}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(14,60,70,.08)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+.bar .wrap{padding-block:10px;display:flex;align-items:center;gap:12px}
+.track{flex:1;height:10px;border-radius:10px;background:var(--tint);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:10px;transition:width .3s}
+.bar .t{font-family:var(--kufi);font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.panel h2{font-size:18px;margin:0 0 10px;color:var(--teal)}
+.letter p{margin:0 0 8px}
+.letter .sig{font-family:var(--kufi);color:var(--teal);font-weight:700;margin:6px 0 0}
+.shield{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.shield svg{flex:none;width:26px;height:26px;color:var(--teal)}
+
+.axis{margin-top:30px}
+.axh{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.axh .num{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--kufi);font-weight:700;font-size:18px;flex:none}
+@media (prefers-color-scheme: dark){.axh .num{color:#0E1A1C}}
+.axh h3{margin:0;font-size:18px;line-height:1.4}
+.axh .cnt{margin-inline-start:auto;font-family:var(--kufi);font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lead{margin:0 0 12px;color:var(--mute);font-size:15px}
+
+/* بطاقات المقترحات */
+.logos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.logos-grid{grid-template-columns:1fr}}
+.lg{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.lg.ranked{border-color:color-mix(in srgb,var(--teal2) 60%,var(--line))}
+.lg.first{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 22%,transparent)}
+.lg.miss{border-color:var(--bad)}
+.art{position:relative;background:#fff;border-radius:12px;border:1px solid #E6EEEC;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.art img{width:86%;height:86%;object-fit:contain;display:block}
+.art .mini{position:absolute;bottom:8px;inset-inline-start:8px;display:flex;align-items:center;gap:5px;background:#F3F7F6;border:1px solid #E1EAE8;border-radius:8px;padding:3px 6px}
+.art .mini img{width:22px;height:22px}
+.art .mini span{font-family:var(--kufi);font-size:10px;color:#5B6B6A}
+.badge{position:absolute;top:8px;inset-inline-end:8px;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--kufi);font-weight:700;font-size:13px;color:#fff;background:var(--teal);padding:0 8px}
+.lg.first .badge{background:var(--amber);color:#13294B}
+.lg h4{font-family:var(--kufi);font-size:16.5px;margin:10px 2px 2px;color:var(--ink)}
+.lg p{margin:0 2px 10px;font-size:14.5px;line-height:1.7;color:var(--mute);flex:1}
+.rk{display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;align-items:center}
+.rk .l{font-family:var(--kufi);font-size:12.5px;color:var(--mute);padding-inline-end:4px}
+.rk button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;font-size:13px;font-weight:700;line-height:1.2}
+.rk button:hover{border-color:var(--teal2)}
+.rk button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rk button[data-r="1"][aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#13294B}
+.rk button small{display:block;font-weight:400;font-size:10.5px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-family:var(--kufi);font-size:13px}
+.summary span{background:var(--tint);border-radius:20px;padding:3px 12px}
+.summary span.e{background:var(--warn);border:1px dashed var(--warnb)}
+
+/* البنود والخيارات */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:border-color .2s}
+.q.ok{border-color:color-mix(in srgb,var(--teal2) 55%,var(--line))}
+.q.miss{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 15%,transparent)}
+.q .top{display:flex;gap:12px;align-items:flex-start}
+.q .no{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--kufi);font-weight:700;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.q.ok .no{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.q .txt{flex:1;min-width:0;font-size:17px;font-weight:600;line-height:1.7}
+.opts{display:grid;grid-template-columns:repeat(5,1fr) 1.1fr;gap:6px;margin-top:12px}
+.opts button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:44px;padding:4px 4px;font-size:13px;font-weight:600;line-height:1.35}
+.opts button:hover{border-color:var(--teal2)}
+.opts button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.opts button[data-v="5"][aria-pressed="true"]{background:var(--a5)}.opts button[data-v="4"][aria-pressed="true"]{background:var(--a4)}
+.opts button[data-v="3"][aria-pressed="true"]{background:var(--a3)}.opts button[data-v="2"][aria-pressed="true"]{background:var(--a2)}
+.opts button[data-v="1"][aria-pressed="true"]{background:var(--a1)}
+.opts button.na{border-style:dashed;color:var(--mute)}
+.opts button.na[aria-pressed="true"]{background:var(--mute);color:#fff}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.checks button{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font-family:var(--naskh);font-size:15.5px;min-height:46px}
+.checks button::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line);background:var(--card)}
+.checks.single button::before{border-radius:50%}
+.checks button[aria-pressed="true"]{border-color:var(--teal);background:var(--tint)}
+.checks button[aria-pressed="true"]::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px var(--card)}
+.checks button img{width:34px;height:34px;background:#fff;border-radius:8px;border:1px solid #E1EAE8;flex:none}
+
+.slogan{text-align:center;background:linear-gradient(135deg,#0F4C68,#0E6B6B);color:#fff;border-radius:14px;padding:20px 14px;margin:4px 0 12px}
+.slogan b{display:block;font-family:var(--kufi);font-size:clamp(22px,5vw,30px);line-height:1.5}
+.explain{background:var(--warn);border:1px solid var(--warnb);border-radius:12px;padding:10px 14px;margin:6px 0 12px;font-size:15px}
+.explain b{font-family:var(--kufi);font-size:13.5px}
+
+label.f{display:flex;flex-direction:column;gap:6px;font-family:var(--kufi);font-size:14px;margin:10px 0 4px}
+textarea{font:inherit;font-family:var(--naskh);font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;resize:vertical;min-height:64px}
+textarea:focus{border-color:var(--teal2);outline:none}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.choice button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;padding:6px 14px;font-size:14px}
+.choice button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.qt{font-family:var(--kufi);font-size:14px;font-weight:600}
+.note{font-size:13.5px;color:var(--mute)}
+
+.send{background:linear-gradient(160deg,var(--card),var(--tint))}
+.missing{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.missing a{font-family:var(--kufi);font-size:12px;text-decoration:none;background:var(--warn);border:1px solid var(--warnb);color:var(--ink);border-radius:20px;padding:1px 10px}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:700;background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sec{background:var(--card);color:var(--teal);border:1.5px solid var(--teal)}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.done{text-align:center;padding:40px 20px}
+.done svg{width:72px;height:72px;color:var(--teal2)}
+.done h2{font-size:24px;margin:10px 0}
+.foot{text-align:center;font-size:13px;color:var(--mute);margin-top:30px}
+@media (max-width:620px){
+  .opts{grid-template-columns:repeat(5,1fr)}
+  .opts button.na{grid-column:1/-1}
+  .opts button{font-size:12px}
+  .q .txt{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="logos"><img src="moe-white.png" alt="وزارة التعليم"></div>
+  <span class="kicker">استطلاع رأي المعلمين · هوية المدرسة الجديدة</span>
+  <h1>أيّ شعار يحكي قصتنا؟</h1>
+  <p>ثانوية الإمام محمد بن سعود · لجنة التميز · 1448هـ</p>
+  <div class="facts"><b>بلا اسم</b><b>4 مقترحات للشعار وعبارة الشعار النصي</b><b>نحو 6 دقائق</b><b>الإصدار 1</b></div>
+</div></header>
+
+<div id="already" class="wrap" hidden>
+  <section class="panel done">
+    <h2>سبق إرسال استجابة من هذا الجهاز</h2>
+    <p>شكرًا لك. إن كان هذا الجهاز مشتركًا ولم تُجب أنت بعد، فابدأ استجابة جديدة.</p>
+    <button class="btn sec" id="again" type="button">ابدأ استجابة جديدة</button>
+  </section>
+</div>
+
+<div id="app">
+<div class="bar"><div class="wrap"><div class="track" aria-hidden="true"><i id="fill"></i></div><span class="t" id="progT">0 / 8</span></div></div>
+<main class="wrap">
+  <section class="panel letter" id="intro"></section>
+
+  <section class="axis" id="secRank">
+    <div class="axh"><div class="num">1</div><h3>رتّب المقترحات من الأقرب إليك إلى الأبعد</h3><div class="cnt" id="rankCnt"></div></div>
+    <p class="lead">اقرأ فكرة كل مقترح، ثم أعطِ كل شعار رتبة واحدة: 1 للأفضل في رأيك و4 للأبعد. إن اخترت رتبة سبق أن أعطيتها لشعار آخر تبادلا مكانيهما. والصورة الصغيرة في زاوية كل بطاقة تُريك الشعار بحجم أيقونة الهاتف.</p>
+    <div class="logos-grid" id="grid"></div>
+    <div class="summary" id="sum"></div>
+  </section>
+
+  <section class="axis" id="secWhy">
+    <div class="axh"><div class="num">2</div><h3>لماذا اخترت الأول؟</h3></div>
+    <article class="q" id="qWhy"><div class="top"><div class="no">2</div><div class="txt" id="whyT">ما الذي جعلك تضع هذا الشعار في المرتبة الأولى؟ <span class="note">(اختر كل ما ينطبق)</span></div></div>
+      <div class="checks" id="why" role="group" aria-labelledby="whyT"></div>
+      <label class="f" for="whyO" id="whyOL" hidden>اذكر السبب<textarea id="whyO" maxlength="600"></textarea></label>
+    </article>
+  </section>
+
+  <section class="axis" id="secVeto">
+    <div class="axh"><div class="num">3</div><h3>هل بين المقترحات ما لا يناسب المدرسة؟</h3></div>
+    <article class="q" id="qVeto"><div class="top"><div class="no">3</div><div class="txt" id="vetoT">هل ترى أن أحد المقترحات لا يصلح شعارًا لمدرستنا مهما طُوِّر؟</div></div>
+      <div class="checks single" id="veto" role="radiogroup" aria-labelledby="vetoT"></div>
+      <label class="f" for="vetoO" id="vetoOL" hidden><span>ما الذي يجعله غير مناسب؟ <span class="note">(اختياري)</span></span><textarea id="vetoO" maxlength="600"></textarea></label>
+    </article>
+  </section>
+
+  <section class="axis" id="secSlogan">
+    <div class="axh"><div class="num">4</div><h3>الشعار النصي</h3><div class="cnt" id="sloCnt"></div></div>
+    <p class="lead">مع الشعار المرسوم، نقترح عبارة قصيرة تُعرف بها المدرسة:</p>
+    <div class="slogan"><b>نقود التحوّل ونصنع الأثر</b></div>
+    <div id="slo1"></div>
+    <div class="explain"><b>ما المقصود بالعبارة؟</b><br>التحوّل الذي نقوده هو تحوّل الطالب منذ التحاقه بالمدرسة حتى تخرّجه إلى مساره. ولا تُكتب العبارة داخل الشعار، بل تُستخدم منفصلة في الأغلفة والإذاعة والمناسبات.</div>
+    <div id="sloRest"></div>
+    <label class="f" for="alt"><span>إن كانت لديك صياغة تراها أفضل فاكتبها <span class="note">(اختياري)</span></span><textarea id="alt" maxlength="300"></textarea></label>
+  </section>
+
+  <section class="panel" id="openSec"><h2>ملاحظة للمصمم <span class="note">(اختيارية)</span></h2>
+    <label class="f" for="note">ما الذي تودّ أن يراعيه المصمم عند صقل الشعار الذي سيُختار؟<textarea id="note" maxlength="1500"></textarea></label>
+  </section>
+  <section class="panel" id="demoSec"><h2>بيانات عامة <span class="note">(اختيارية)</span></h2><div id="demo"></div><p class="note" id="demoNote"></p></section>
+  <section class="panel send" id="send">
+    <h2>الإرسال</h2>
+    <div id="missWrap"></div>
+    <button class="btn" id="sendBtn" type="button">أرسل رأيي</button>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p class="note">بعد الإرسال لا يمكن تعديل الاستجابة. وما أدخلته محفوظ على جهازك حتى ترسله.</p>
+  </section>
+  <p class="foot">لجنة التميز · ثانوية الإمام محمد بن سعود</p>
+</main>
+</div>
+
+<div id="thanks" class="wrap" hidden>
+  <section class="panel done">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+    <h2>وصل رأيك، شكرًا لك</h2>
+    <p>ستُعلن لجنة التميز النتيجة العامة، والقرار المبني عليها.</p>
+  </section>
+</div>
+
+<script>
+const D = {
+ version:"1",
+ preface:[
+  "زميلي المعلم، السلام عليكم ورحمة الله وبركاته،",
+  "أعادت مدرستنا هذا العام بناء نفسها: رؤية ورسالة جديدتان، وخطة تشغيلية من اثني عشر هدفًا. والشعار الحالي لم يعد يحكي هذه القصة، فأعدّت لجنة التميز مقترحات لشعار جديد مشتق من الرؤية والرسالة، ونعرض عليك هنا أربعة منها.",
+  "الشعار سيرافق كل طالب يلتحق بالمدرسة، وكل وثيقة وشهادة ولوحة تحمل اسمها، ولذلك لا نريد أن نختاره وحدنا. رتّب المقترحات من الأقرب إليك إلى الأبعد، وأخبرنا لماذا، ثم قل رأيك في عبارة الشعار النصي.",
+  "قيّم الفكرة والاتجاه، لا دقة الرسم: المقترح الذي يُختار سيصقله مصمم قبل أن يعتمده مدير المدرسة.",
+  "الاستطلاع بلا اسم، ولن تُعرض نتائج أي فئة يقل عدد أفرادها عن خمسة، ويستغرق نحو ست دقائق. وسنعلن عليكم النتيجة والقرار المبني عليها.",
+  "لجنة التميز"],
+ logos:{
+  G:{name:"الشبكة المتحوّلة", idea:"اثنا عشر مربعًا في أربعة أعمدة وثلاثة صفوف، يكبر كل مربع ويدور أكثر من سابقه حتى يصير الأخير معيّنًا ذهبيًا. الشبكة هي أهداف الخطة الاثنا عشر، والدوران هو تحوّل الطالب من الثبات إلى الانطلاق."},
+  S:{name:"السرب", idea:"اثنا عشر طائرًا في تشكيل يطير إلى الأمام والأعلى، وفي مقدمته طائر ذهبي. الطيور في هذا التشكيل يرفع بعضها بعضًا وتتناوب على القيادة: معلمون وطلاب وأسر يتقدمون معًا."},
+  R:{name:"الارتقاء", idea:"شكلان منحنيان يلتقيان صاعدين ويحتضنان شكلًا ثالثًا، وفي القمة نجمة ذهبية: المدرسة والمعلم والأسرة يرفعون الطالب معًا نحو هدفه."},
+  T:{name:"التفتّح", idea:"اثنتا عشرة ورقة حول مركز واحد، تكبر كل ورقة عن سابقتها في دوران متدرج، والأخيرة الكبرى ذهبية: المدرسة لا تصنع الطالب بل تنمّيه حتى يبلغ تطلعاته."}},
+ why:[["W1","يعبّر عن رسالة المدرسة وتحوّل الطالب"],["W2","مميز ولا يشبه شعارات المدارس المعتادة"],["W3","بسيط ومتناسق وسهل التذكر"],["W4","يصلح للمطبوعات واللوحات والزي، ويبقى واضحًا بحجم صغير"],["W5","يمكن تحريكه في مقاطع الفيديو حركةً ذات معنى"],["W6","يُشعر من يراه بالطموح والحيوية"],["W7","سبب آخر"]],
+ scale:["موافق بشدة","موافق","محايد","غير موافق","غير موافق بشدة","لا ينطبق / لا أعرف"],
+ slogan:["معنى العبارة واضح لي من القراءة الأولى.","تعبّر العبارة عن رسالة المدرسة كما أفهمها.","أشعر أن العبارة تتحدث عن الطالب وتحوّله، لا عن المدرسة وحدها.","العبارة سهلة الحفظ والترديد في الإذاعة والمناسبات.","أؤيد اعتماد هذه العبارة شعارًا نصيًا للمدرسة."],
+ demo:[["سنوات الخبرة في التدريس",["أقل من 5 سنوات","من 5 إلى 15 سنة","أكثر من 15 سنة"]],["سنوات العمل في هذه المدرسة",["سنتان فأقل","أكثر من سنتين"]]],
+ demoNote:"لا يُسأل عن التخصص أو المادة أو العمر؛ لأن الجمع بينها في مدرسة بحجم مدرستنا يكشف هوية المجيب."
+};
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzfKXNxhq6Q56ALmPAKXRPy6EKumIr5wd202GCgsD_Fcc5T7l089iCcYgDSTUcnntHPzA/exec";
+const KEY = 'logo-vote-v1-draft', SENT = 'logo-vote-v1-sent';
+const CODES = ['G','S','R','T'];
+const RANKW = ['','الأول','الثاني','الثالث','الرابع'];
+const VAL = [['5',0],['4',1],['3',2],['2',3],['1',4],['NA',5]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+let S = {ord:null, r:{}, w:[], wo:'', veto:'', vo:'', s:{}, alt:'', note:'', x:'', y:''};
+try{ const raw = localStorage.getItem(KEY); if(raw){ const o = JSON.parse(raw); if(o && o.r) S = Object.assign(S, o); } }catch(e){}
+if(!Array.isArray(S.ord) || S.ord.length!==4 || CODES.some(c=>!S.ord.includes(c))) S.ord = shuffle(CODES);
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+save();
+let sentBefore = false; try{ sentBefore = localStorage.getItem(SENT) === '1'; }catch(e){}
+if(sentBefore){ $('#already').hidden = false; $('#app').hidden = true; }
+$('#again').addEventListener('click', ()=>{ try{ localStorage.removeItem(SENT); localStorage.removeItem(KEY); }catch(e){} location.reload(); });
+
+/* الرسالة */
+const pf = D.preface;
+$('#intro').innerHTML = `<h2>رسالة إلى المعلم</h2>${pf.slice(0,-1).map((p,i)=>`<p>${i===0?'<b>':''}${esc(p)}${i===0?'</b>':''}</p>`).join('')}<p class="sig">${esc(pf[pf.length-1])}</p>
+ <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>لا تطلب الصفحة اسمك ولا بريدك، ولا تسجّل وقت الإرسال إلا باليوم. ويُعرض ترتيب المقترحات على كل معلم بترتيب مختلف حتى لا يتأثر الرأي بموضع الشعار في الصفحة.</span></div>`;
+
+/* 1) الترتيب */
+$('#grid').innerHTML = S.ord.map(c=>{ const L=D.logos[c];
+  return `<article class="lg" id="lg${c}" data-c="${c}">
+   <div class="art"><img src="${c}.png" alt="مقترح ${esc(L.name)}" loading="lazy"><div class="badge" id="bd${c}" hidden></div>
+    <div class="mini" aria-hidden="true"><img src="${c}.png" alt=""><span>بحجم صغير</span></div></div>
+   <h4 id="nm${c}">${esc(L.name)}</h4><p>${esc(L.idea)}</p>
+   <div class="rk" role="radiogroup" aria-labelledby="nm${c}"><span class="l">الرتبة</span>${[1,2,3,4].map(r=>`<button type="button" role="radio" data-r="${r}" aria-pressed="false" aria-checked="false">${r}<small>${r===1?'الأفضل':r===4?'الأبعد':'&nbsp;'}</small></button>`).join('')}</div>
+  </article>`; }).join('');
+function setRank(c, r){
+  const old = S.r[c]; if(old===r){ delete S.r[c]; return; }
+  const other = CODES.find(k=>k!==c && S.r[k]===r);
+  if(other){ if(old) S.r[other]=old; else delete S.r[other]; }
+  S.r[c]=r;
+}
+function paintRank(){
+  CODES.forEach(c=>{ const r=S.r[c]; const el=$('#lg'+c);
+    el.querySelectorAll('.rk button').forEach(b=>{ const on=+b.dataset.r===r; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
+    el.classList.toggle('ranked', !!r); el.classList.toggle('first', r===1); if(r) el.classList.remove('miss');
+    const bd=$('#bd'+c); bd.hidden=!r; bd.textContent = r ? RANKW[r] : ''; });
+  const k = CODES.filter(c=>S.r[c]).length;
+  $('#rankCnt').textContent = `${k} / 4`;
+  $('#sum').innerHTML = '<span>ترتيبك:</span>' + [1,2,3,4].map(r=>{ const c=CODES.find(k=>S.r[k]===r); return c?`<span>${r}. ${esc(D.logos[c].name)}</span>`:`<span class="e">${r}. لم يُحدد</span>`; }).join('');
+  const f = CODES.find(c=>S.r[c]===1);
+  $('#whyT').innerHTML = f ? `ما الذي جعلك تضع «${esc(D.logos[f].name)}» في المرتبة الأولى؟ <span class="note">(اختر كل ما ينطبق)</span>` : `ما الذي جعلك تضع الشعار الأول في مرتبته؟ <span class="note">(اختر كل ما ينطبق، بعد أن ترتّب المقترحات)</span>`;
+}
+document.querySelectorAll('.lg').forEach(el=>{ const c=el.dataset.c;
+  el.querySelectorAll('.rk button').forEach(b=>b.addEventListener('click',()=>{ setRank(c,+b.dataset.r); save(); paintRank(); progress(); })); });
+
+/* 2) سبب الاختيار */
+$('#why').innerHTML = D.why.map(([k,t])=>`<button type="button" aria-pressed="false" data-k="${k}">${esc(t)}</button>`).join('');
+function paintWhy(){ $('#why').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', S.w.includes(b.dataset.k)));
+  $('#whyOL').hidden = !S.w.includes('W7'); $('#qWhy').classList.toggle('ok', whyOk()); if(whyOk()) $('#qWhy').classList.remove('miss'); }
+const whyOk = () => S.w.length>0 && (!S.w.includes('W7') || S.w.length>1 || S.wo.trim()!=='');
+$('#why').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.k;
+  S.w = S.w.includes(k) ? S.w.filter(x=>x!==k) : S.w.concat(k); save(); paintWhy(); progress(); }));
+$('#whyO').value=S.wo; $('#whyO').addEventListener('input',e=>{ S.wo=e.target.value; save(); paintWhy(); progress(); });
+
+/* 3) مقترح غير مناسب */
+$('#veto').innerHTML = `<button type="button" role="radio" aria-pressed="false" data-k="none">لا، كلها مقبولة عندي</button>` +
+  S.ord.map(c=>`<button type="button" role="radio" aria-pressed="false" data-k="${c}"><img src="${c}.png" alt="">نعم: ${esc(D.logos[c].name)}</button>`).join('');
+function paintVeto(){ $('#veto').querySelectorAll('button').forEach(b=>{ const on=b.dataset.k===S.veto; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
+  $('#vetoOL').hidden = !S.veto || S.veto==='none'; $('#qVeto').classList.toggle('ok', !!S.veto); if(S.veto) $('#qVeto').classList.remove('miss'); }
+$('#veto').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ S.veto=b.dataset.k; if(S.veto==='none') S.vo=''; $('#vetoO').value=S.vo; save(); paintVeto(); progress(); }));
+$('#vetoO').value=S.vo; $('#vetoO').addEventListener('input',e=>{ S.vo=e.target.value; save(); });
+
+/* 4) الشعار النصي: العبارة الأولى قبل التفسير، والبقية بعده */
+const sq = (t,i)=>`<article class="q" id="s${i}" data-i="${i}"><div class="top"><div class="no">${i+3}</div><div class="txt" id="st${i}">${esc(t)}</div></div>
+  <div class="opts" role="radiogroup" aria-labelledby="st${i}">${VAL.map(([v,k])=>`<button type="button" role="radio" data-v="${v}" class="${v==='NA'?'na':''}" aria-pressed="false" aria-checked="false">${esc(D.scale[k])}</button>`).join('')}</div></article>`;
+$('#slo1').innerHTML = sq(D.slogan[0],1);
+$('#sloRest').innerHTML = D.slogan.slice(1).map((t,k)=>sq(t,k+2)).join('');
+function paintS(i){ const v=S.s[i]; const q=$('#s'+i);
+  q.querySelectorAll('.opts button').forEach(b=>{ const on=b.dataset.v===v; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
+  q.classList.toggle('ok', !!v); if(v) q.classList.remove('miss'); }
+document.querySelectorAll('#secSlogan .q').forEach(q=>{ const i=+q.dataset.i;
+  q.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{ S.s[i]=b.dataset.v; save(); paintS(i); progress(); })); paintS(i); });
+$('#alt').value=S.alt; $('#alt').addEventListener('input',e=>{ S.alt=e.target.value; save(); });
+$('#note').value=S.note; $('#note').addEventListener('input',e=>{ S.note=e.target.value; save(); });
+
+/* البيانات العامة */
+const DK=['x','y'];
+$('#demo').innerHTML = D.demo.map(([q,opts],k)=>`<div class="qt">${esc(q)}</div><div class="choice" data-k="${DK[k]}" role="radiogroup">${opts.map(o=>`<button type="button" role="radio" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('');
+document.querySelectorAll('.choice').forEach(g=>{ const k=g.dataset.k;
+  const pt=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===S[k]));
+  g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ S[k] = S[k]===b.dataset.v ? '' : b.dataset.v; save(); pt(); }));
+  pt(); });
+$('#demoNote').textContent = D.demoNote;
+
+/* التقدم: الترتيب + السبب + المقترح غير المناسب + 5 عبارات = 8 */
+function steps(){ return [
+  ['secRank','الترتيب', CODES.every(c=>S.r[c])],
+  ['qWhy','سبب الاختيار', whyOk()],
+  ['qVeto','المقترح غير المناسب', !!S.veto],
+  ...[1,2,3,4,5].map(i=>['s'+i,'العبارة '+(i+3), !!S.s[i]]) ]; }
+function progress(){ const st=steps(), k=st.filter(s=>s[2]).length;
+  $('#fill').style.width=(k/st.length*100)+'%'; $('#progT').textContent=`${k} / ${st.length}`;
+  $('#sloCnt').textContent = `${[1,2,3,4,5].filter(i=>S.s[i]).length} / 5`; }
+paintRank(); paintWhy(); paintVeto(); progress();
+
+/* الإرسال */
+$('#sendBtn').addEventListener('click', async ()=>{
+  const m = steps().filter(s=>!s[2]); $('#err').hidden = true;
+  if(m.length){
+    m.forEach(([id])=>{ if(id==='secRank') CODES.filter(c=>!S.r[c]).forEach(c=>$('#lg'+c).classList.add('miss')); else $('#'+id).classList.add('miss'); });
+    $('#missWrap').innerHTML = `<p class="note" style="margin:0">بقيت ${m.length} ${m.length>2&&m.length<11?'خطوات':'خطوة'} بلا إجابة. اضغط للانتقال إليها:</p><div class="missing">${m.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('')}</div>`;
+    $('#'+m[0][0]).scrollIntoView({block:'center'}); return; }
+  $('#missWrap').innerHTML='';
+  if(!ENDPOINT || ENDPOINT.indexOf('__')===0){ $('#err').textContent='الصفحة لم تُربط بعد بجدول الاستجابات. أبلغ لجنة التميز.'; $('#err').hidden=false; return; }
+  const body = {v:D.version, ord:S.ord.join(''), r:CODES.map(c=>S.r[c]), w:S.w, wo:S.w.includes('W7')?S.wo.trim():'', veto:S.veto, vo:S.vo.trim(),
+    s:[1,2,3,4,5].map(i=>S.s[i]), alt:S.alt.trim(), note:S.note.trim(), x:S.x, y:S.y};
+  const btn=$('#sendBtn'); btn.disabled=true; btn.textContent='جارٍ الإرسال...';
+  try{
+    const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.error||'refused');
+    try{ localStorage.setItem(SENT,'1'); localStorage.removeItem(KEY); }catch(e){}
+    $('#app').hidden=true; $('#thanks').hidden=false; window.scrollTo(0,0);
+  }catch(e){
+    btn.disabled=false; btn.textContent='أرسل رأيي';
+    $('#err').textContent='تعذّر الإرسال. تأكد من اتصالك بالإنترنت ثم أعد المحاولة؛ إجاباتك محفوظة على جهازك.'; $('#err').hidden=false;
+  }
+});
+</script>
+</body>
+</html>
