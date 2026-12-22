@@ -122,27 +122,18 @@ body.lock{overflow:hidden}
 .summary span.e{background:var(--warn);border:1px dashed var(--warnb)}
 
 /* معايير الاختيار */
-.wcap{font-family:var(--kufi);font-size:13px;color:var(--mute);margin:12px 0 6px}
-.wbar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;background:var(--card)}
-.wbar span{display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--kufi);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:0 4px}
-.wbar span em{font-style:normal;font-weight:400}
-@media (max-width:700px){.wbar span em{display:none}}
-.wbar span.w10 em{display:none}
-.crit{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.crow{display:flex;gap:8px}
-.tile{position:relative;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;min-width:0}
-.tile .hd2{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.tile b{font-family:var(--kufi);font-size:17px;line-height:1.35}
-.tile .w{font-family:var(--kufi);font-weight:700;line-height:1;white-space:nowrap}
-.tile .w small{font-size:.5em;margin-inline-start:2px}
-.tile p{margin:6px 0 0;font-size:14.5px;line-height:1.65}
-.pips{display:flex;gap:4px;margin-top:auto;padding-top:8px}
-.pips i{width:16px;height:8px;border-radius:4px;background:currentColor;opacity:.9}
-.pips i.o{opacity:.22}
-.w25{background:#0B4A57;color:#fff}.w20{background:#0F6E73;color:#fff}.w15{background:#3C9A93;color:#fff}.w10{background:#DCEFEA;color:#0B3F4C;border:1px solid #B9DDD5}
-.wbar .w25{background:#0B4A57;color:#fff}.wbar .w20{background:#0F6E73;color:#fff}.wbar .w15{background:#3C9A93;color:#fff}.wbar .w10{background:#DCEFEA;color:#0B3F4C}
-@media (min-width:701px){ .crit{min-height:560px} .crow{flex:var(--rw) 1 auto} .tile{flex:var(--tw) 1 0} }
-@media (max-width:700px){ .crow{flex-direction:column} .tile{flex:none} }
+/* معايير الاختيار: قائمة مرتبة من الأثقل إلى الأخف، طول الشريط وحجم الرقم بقدر الوزن */
+.crit{margin-top:12px;display:flex;flex-direction:column;gap:2px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ci{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:10px 14px;background:var(--bg)}
+.ci .w{font-family:var(--kufi);font-weight:700;color:var(--wc);text-align:center;line-height:1;white-space:nowrap;font-size:var(--fs)}
+.ci .w small{font-size:.5em;margin-inline-start:1px}
+.ci .t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ci b{font-family:var(--kufi);font-size:15.5px;color:var(--ink)}
+.ci .bar{height:10px;border-radius:5px;background:var(--tint);margin:6px 0 5px;overflow:hidden}
+.ci .bar i{display:block;height:100%;border-radius:5px;background:var(--wc)}
+.ci p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+.wcap{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+@media (max-width:520px){.ci{grid-template-columns:58px 1fr;gap:8px;padding:10px 12px}.ci .w{font-size:calc(var(--fs)*.68)}}
 .namebox select,.namebox input{font:inherit;font-family:var(--naskh);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin-top:10px}
 input.name{font:inherit;font-family:var(--naskh);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin-top:10px}
 input.name:focus{border-color:var(--teal2);outline:none}
@@ -235,9 +226,8 @@ textarea:focus{border-color:var(--teal2);outline:none}
   <section class="panel" id="secCrit">
     <h2>معايير الاختيار: اقرأها قبل أن ترتّب</h2>
     <p style="margin:0">هذه المعايير الستة هي التي تفاضل بها لجنة التميز بين المقترحات. انظر إلى كل شعار من خلالها، وأعطِ الوزن الأكبر للشعار الذي ترى أنه الأعلى في ذلك المعيار.</p>
-    <div class="wcap">ليست المعايير متساوية: من كل 100 درجة في الحكم على الشعار، هكذا تتوزع الدرجات (كل شَرطة = 5 درجات):</div>
-    <div class="wbar" id="wbar" aria-hidden="true"></div>
     <div class="crit" id="crit"></div>
+    <p class="wcap">طول الشريط بقدر الوزن؛ فـ«الدلالة» (25%) أثقل من «قابلية التحريك» (10%) بمرتين ونصف.</p>
   </section>
 
   <section class="axis" id="secRank">
@@ -319,7 +309,7 @@ const D = {
  why:[["W1","يعبّر عن رسالة المدرسة وتحوّل الطالب"],["W2","مميز ولا يشبه شعارات المدارس المعتادة"],["W3","بسيط ومتناسق وسهل التذكر"],["W4","يصلح للمطبوعات واللوحات والزي، ويبقى واضحًا بحجم صغير"],["W5","يمكن تحريكه في مقاطع الفيديو حركةً ذات معنى"],["W6","يُشعر من يراه بالطموح والحيوية"],["W7","سبب آخر"]],
  scale:["موافق بشدة","موافق","محايد","غير موافق","غير موافق بشدة","لا ينطبق / لا أعرف"],
  slogan:["معنى العبارة واضح لي من القراءة الأولى.","تعبّر العبارة عن رسالة المدرسة كما أفهمها.","أشعر أن العبارة تتحدث عن الطالب وتحوّله، لا عن المدرسة وحدها.","العبارة سهلة الحفظ والترديد في الإذاعة والمناسبات.","أؤيد اعتماد هذه العبارة شعارًا نصيًا للمدرسة."],
- teachers:[],   // إن أُضيفت أسماء المعلمين هنا ظهرت قائمة منسدلة بدل خانة الكتابة
+ teachers:["ابراهيم محمد إبراهيم بوبشيت", "ابراهيم محمد العازمي", "أحمد حامد عتيق المالكي", "احمد زكي سالم الغانم", "أحمد سعيد أحمد الزهراني", "احمد مخضر مقبول الدعدي", "الوليد عبدالرحمن الغامدي", "انيس محمد هادي مدخلي", "جاري محمد علي السهيمي", "حسن احمد محمد الناشري", "حسن سعيد حسن القحطاني", "حسن طاهر أحمد البحراني", "حمزة منصورحسن آل يحيى", "رائد أحمد محمد العباد", "رضي علوي علوي التتان", "زكي احمد آل شهاب", "سالم عبدالله حسن ال سالم", "سامي حجي صالح البحراني", "سعيد مجحود الزهراني", "سليمان حمود الحربي", "سند علي الحربي", "صالح زهير محمد الشمراني", "صالح علي محمد الغامدي", "عارف عبد الرزاق فيضي", "عايض احمد عايض العبسي", "عبد الرحمن حسن الربيع", "عبد الله حسين عبد الله المعلم", "عبد الله عبد ابو الدم", "عبدالرحمن مضحي دفاع الشمري", "عبدالعزيز عبدالله السبيعي", "عبدالعزيز ناصر بريد الحارثي", "عبدالله عصام عبدالله السناني", "عبدالله علي هادي عسيري", "عقيل عبد الله احمد العبيد", "علي بن عبدالله القرني", "علي صالح سعد الغامدي", "عمر حسن رزيق الصبحي", "فيصل منصور القحطاني", "محمد حسين البن حمد", "محمد رشيد عبدالله الدار", "محمد صالح غرم الله الغامدي", "محمد عبدالرحمن رمزي الغامدي", "محمد عيسى محمد الجنبي", "محمد غريب غالي المطيري", "مشعل حافظ موكلي", "مكي عبد الله مكي المشامع", "مهند سعيد محمد الغامدي", "ناصر خالد ناصر المحضار", "نواف سعيد سالم الشهري", "وليد مسلم العازمي", "يوسف حسن يوسف الجنبي", "يوسف خميس الغامدي"],   // الكادر المدرسي (52) من «بيان بالبريد الوزاري لجميع منسوبي المدرسة 1448»
  crit:[["الدلالة","25%","هل يحمل قصة مدرستنا ورسالتها تحديدًا: تحوّل الطالب منذ التحاقه حتى تخرّجه إلى مساره؟"],["التفرّد","20%","هل يختلف عن شعارات المدارس المعتادة، فلا يُخلط بغيره؟"],["البساطة والتناسق","20%","هل هو فكرة واحدة واضحة بلا عناصر زائدة، وتُتذكر بعد رؤية واحدة؟"],["الوظيفة","15%","هل يبقى واضحًا بلون واحد وبحجم صغير: الختم، وأيقونة الحساب، والزي؟"],["قابلية التحريك","10%","هل يمكن تحريكه في مقاطع الفيديو حركةً تحمل معنى لا مجرد زينة؟"],["الحيوية","10%","هل يُشعر من يراه بالطموح والتحوّل؟"]]
 };
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbzfKXNxhq6Q56ALmPAKXRPy6EKumIr5wd202GCgsD_Fcc5T7l089iCcYgDSTUcnntHPzA/exec";
@@ -346,13 +336,11 @@ $('#intro').innerHTML = `<h2>رسالة إلى المعلم</h2>${pf.slice(0,-1)
  <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>تُعرض المقترحات على كل معلم بترتيب مختلف، حتى لا يتأثر الرأي بموضع الشعار في الصفحة.</span></div>`;
 
 /* معايير الاختيار */
-// مساحة كل معيار ولونه وحجم رقمه بقدر وزنه، حتى يُرى الوزن قبل أن يُقرأ
-const CR = D.crit.map(([t,w,q])=>({t,q,w:parseInt(w)}));
-$('#wbar').innerHTML = CR.map(c=>`<span class="w${c.w}" style="flex:${c.w} 1 0">${c.w}%<em>${esc(c.t)}</em></span>`).join('');
-const rows=[[0,1],[2,3],[4,5]];
-$('#crit').innerHTML = rows.map(r=>`<div class="crow" style="--rw:${r.reduce((a,i)=>a+CR[i].w,0)}">${r.map(i=>{const c=CR[i];
-  return `<div class="tile w${c.w}" style="--tw:${c.w}"><div class="hd2"><b>${esc(c.t)}</b><span class="w" style="font-size:${14+c.w*1.25}px">${c.w}<small>%</small></span></div>
-   <p>${esc(c.q)}</p><div class="pips" aria-label="الوزن ${c.w} من 100">${Array.from({length:5},(_,k)=>`<i class="${k<c.w/5?'':'o'}"></i>`).join('')}</div></div>`;}).join('')}</div>`).join('');
+// كل معيار سطر: رقم وزنه كبير، وشريط طوله بقدر وزنه (25% = الطول الكامل)، مرتبة من الأثقل إلى الأخف
+const CR = D.crit.map(([t,w,q])=>({t,q,w:parseInt(w)})).sort((a,b)=>b.w-a.w);
+const WC = {25:'#0B4A57',20:'#0F6E73',15:'#2E8F88',10:'#6BAFA6'};
+$('#crit').innerHTML = CR.map(c=>`<div class="ci" style="--wc:${WC[c.w]}"><span class="w" style="--fs:${16+c.w*1.1}px">${c.w}<small>%</small></span>
+  <div><div class="t"><b>${esc(c.t)}</b></div><div class="bar" aria-hidden="true"><i style="width:${c.w/25*100}%"></i></div><p>${esc(c.q)}</p></div></div>`).join('');
 
 /* 1) الترتيب */
 $('#grid').innerHTML = S.ord.map(c=>{ const L=D.logos[c];
