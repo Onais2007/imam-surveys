@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة المشرف — استطلاع الشعار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{
+  --navy:#0F4C68; --teal:#0E6B6B; --teal2:#2E9E86; --amber:#E8A400; --coral:#E0674A; --gold:#C9A04A;
+  --bg:#F3F7F6; --card:#fff; --ink:#1B2A2A; --mute:#5B6B6A; --line:#D5E3E0; --tint:#E4F1EE; --bad:#B42318; --badbg:#FDECEA;
+  --a5:#0E6B6B; --a4:#2E9E86; --a3:#B8C4C2; --a2:#E0884A; --a1:#C2513A;
+  --kufi:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif; --naskh:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--naskh);font-size:15.5px;line-height:1.7}
+h1,h2,h3,button,.kufi,.num{font-family:var(--kufi)}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+.hero{background:linear-gradient(135deg,#0F4C68 0%,#0E6B6B 60%,#2E9E86 100%);color:#fff}
+.hero .wrap{padding-block:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero img{height:46px}
+.hero h1{margin:0;font-size:22px;line-height:1.4}
+.hero p{margin:2px 0 0;opacity:.85;font-size:13.5px}
+.hero .sp{flex:1}
+.btn{border:1px solid #ffffff66;background:#ffffff1a;color:#fff;border-radius:10px;padding:7px 14px;font-size:13.5px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:#ffffff33}
+.btn.l{border-color:var(--line);background:var(--card);color:var(--teal)}
+.btn.l:hover{background:var(--tint)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-1px;padding-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .t{font-size:13px;color:var(--mute);font-family:var(--kufi)}
+.kpi .v{font-family:var(--kufi);font-weight:700;font-size:28px;color:var(--teal);line-height:1.3}
+.kpi .v small{font-size:15px;color:var(--mute);font-weight:600}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.prog{position:relative;height:9px;background:var(--tint);border-radius:9px;margin-top:8px;overflow:visible}
+.prog i{position:absolute;inset-block:0;right:0;background:var(--teal2);border-radius:9px}
+.prog b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.card .sub{margin:0 0 12px;color:var(--mute);font-size:13.5px}
+.lg{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lg:first-of-type{border-top:0}
+.lg img{width:64px;height:64px;object-fit:contain;grid-row:span 2;background:var(--bg);border-radius:12px;padding:6px}
+.lg .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lg .nm{font-family:var(--kufi);font-weight:700;font-size:16px}
+.lg .pos{font-family:var(--kufi);font-size:12px;background:var(--tint);color:var(--teal);border-radius:20px;padding:1px 10px}
+.lg.top .pos{background:var(--gold);color:#fff}
+.lg .meta{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+.lg .meta b{color:var(--ink);font-family:var(--kufi)}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .tr{flex:1;height:14px;background:var(--tint);border-radius:14px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;inset-block:0;right:0;background:linear-gradient(270deg,var(--teal),var(--teal2));border-radius:14px}
+.bar .p{font-family:var(--kufi);font-weight:700;color:var(--teal);min-width:46px;text-align:left}
+.dist{display:flex;height:8px;border-radius:8px;overflow:hidden;margin-top:6px;background:var(--tint)}
+.dist i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c);vertical-align:-1px}
+.note{background:#FFF7E6;border:1px solid #F0D79A;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-top:1px solid var(--line);text-align:center}
+th{font-family:var(--kufi);font-size:12.5px;color:var(--mute);font-weight:600;border-top:0}
+td:first-child,th:first-child{text-align:right}
+td .c{display:inline-block;min-width:30px;border-radius:8px;padding:1px 6px;font-family:var(--kufi);font-weight:700}
+.st{padding:10px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}
+.st .q{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.st .q span{font-size:14.5px}
+.st .q b{font-family:var(--kufi);color:var(--teal);font-size:14px;white-space:nowrap}
+.st.key{background:var(--tint);border-radius:12px;padding:10px 12px;border:0;margin-top:6px}
+.st .sb{display:flex;height:12px;border-radius:12px;overflow:hidden;margin-top:6px;background:var(--tint)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 11px;font-size:13.5px}
+.chip.ok{background:var(--tint);border-color:#BFDCD5}
+.chip.bad{background:var(--badbg);border-color:#F3C0B9;color:var(--bad)}
+.chip small{display:inline-block;color:var(--mute);font-family:var(--kufi);font-size:11px;margin-inline-start:6px}
+.tx{border-top:1px solid var(--line);padding:9px 0}
+.tx:first-of-type{border-top:0}
+.tx .w{font-size:12.5px;color:var(--mute);font-family:var(--kufi)}
+.tx p{margin:2px 0 0}
+.kind{font-family:var(--kufi);font-size:14px;color:var(--teal);margin:14px 0 2px}
+.empty{color:var(--mute);font-size:14px}
+.gate{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.gate input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;direction:ltr;margin:12px 0}
+.gate button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 20px;font-size:14px}
+.err{color:var(--bad);font-size:14px}
+.days{display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:6px}
+.days div{flex:1;max-width:70px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);font-family:var(--kufi)}
+.days i{display:block;width:100%;background:var(--teal2);border-radius:6px 6px 2px 2px;min-height:3px}
+.days b{color:var(--ink)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.lg{grid-template-columns:48px 1fr}.lg img{width:48px;height:48px}.lg .meta{margin-inline-start:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <img src="../school-white.png" alt="">
+  <div><h1>لوحة المشرف: استطلاع الشعار الجديد</h1><p id="upd">لجنة التميز — ثانوية الإمام محمد بن سعود</p></div>
+  <span class="sp"></span>
+  <button class="btn" id="rf" type="button">⟳ تحديث</button>
+  <a class="btn" id="sh" href="#" target="_blank" rel="noopener" hidden>جدول الاستجابات ↗</a>
+</div></header>
+
+<div class="gate" id="gate" hidden>
+  <h2 class="kufi" style="margin:0;font-size:18px;color:var(--navy)">هذه الصفحة للمشرف</h2>
+  <p class="empty" style="margin:6px 0 0">افتحها من الرابط الخاص بك، أو ألصق مفتاح الدخول.</p>
+  <input id="kin" placeholder="مفتاح الدخول" autocomplete="off">
+  <button id="kgo" type="button">دخول</button>
+  <p class="err" id="kerr" hidden>المفتاح غير صحيح.</p>
+</div>
+
+<main class="wrap" id="app" hidden>
+  <section class="kpis">
+    <div class="kpi"><div class="t">عدد المصوّتين</div><div class="v" id="kN"></div><div class="prog"><i id="kNb"></i><b id="kNt"></b></div><div class="s" id="kNs"></div></div>
+    <div class="kpi"><div class="t">نسبة المشاركة من الكادر</div><div class="v" id="kP"></div><div class="s" id="kPs"></div></div>
+    <div class="kpi"><div class="t">الوقت المتبقي للتصويت</div><div class="v" id="kT" style="font-size:22px"></div><div class="s">الخميس ١٥ رجب ١٤٤٨هـ، ٥:٠٠ عصرًا</div></div>
+    <div class="kpi"><div class="t">رسائل التأكيد</div><div class="v" id="kM"></div><div class="s" id="kMs"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>النتيجة حتى الآن</h2>
+    <p class="sub">مرتبة بنقاط الترتيب (الأول ٤ نقاط … الرابع نقطة)، والشريط نسبة النقاط من أعلى ما يمكن. الشريط الرفيع تحته يبيّن كيف توزّعت مراتبه.</p>
+    <div id="logos"></div>
+    <div class="legend"><span style="--c:var(--a5)">الأول</span><span style="--c:var(--a4)">الثاني</span><span style="--c:var(--a3)">الثالث</span><span style="--c:var(--a2)">الرابع</span></div>
+    <div class="note" id="lnote" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>لماذا اختاروا الأول؟</h2>
+    <p class="sub">عدد من اختار كل سبب، موزّعًا على المقترح الذي وضعه في المرتبة الأولى.</p>
+    <div style="overflow-x:auto"><table id="why"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>الشعار النصي «نقود التحوّل ونصنع الأثر»</h2>
+    <p class="sub">توزيع الإجابات لكل عبارة، ونسبة الموافقة (موافق أو موافق بشدة) من غير «لا أعرف». معيار الاعتماد المقترح: ثلثا المجيبين في العبارة الأخيرة.</p>
+    <div id="slogan"></div>
+    <div class="legend"><span style="--c:var(--a5)">موافق بشدة</span><span style="--c:var(--a4)">موافق</span><span style="--c:var(--a3)">محايد</span><span style="--c:var(--a2)">غير موافق</span><span style="--c:var(--a1)">غير موافق بشدة</span></div>
+  </section>
+
+  <section class="card">
+    <h2>متابعة التصويت</h2>
+    <div class="two">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 class="kufi" style="margin:0;font-size:15px">لم يصوّت بعد <span id="nvN" class="empty"></span></h3><button class="btn l" id="cp" type="button">نسخ الأسماء للتذكير</button></div>
+        <div class="chips" id="nv"></div>
+      </div>
+      <div>
+        <h3 class="kufi" style="margin:0 0 8px;font-size:15px">صوّت <span id="vN" class="empty"></span></h3>
+        <div class="chips" id="v"></div>
+      </div>
+    </div>
+    <h3 class="kufi" style="margin:16px 0 4px;font-size:15px">الأصوات حسب اليوم</h3>
+    <div class="days" id="days"></div>
+    <div id="mf"></div>
+  </section>
+
+  <section class="card">
+    <h2>ما كتبه المعلمون</h2>
+    <p class="sub">الأسباب الأخرى، وأسباب عدم المناسبة، والصياغات البديلة، والملاحظات للمصمم.</p>
+    <div id="texts"></div>
+  </section>
+</main>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzfKXNxhq6Q56ALmPAKXRPy6EKumIr5wd202GCgsD_Fcc5T7l089iCcYgDSTUcnntHPzA/exec";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const pct = (a,b) => b ? Math.round(a*100/b) : 0;
+const MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dd = d => ar(+d.slice(8,10)) + ' ' + MON[+d.slice(5,7)-1];
+const LS = 'logo-vote-admin-key';
+let KEY = (location.hash.match(/k=([0-9a-f]+)/)||[])[1] || '';
+try { if (KEY) localStorage.setItem(LS, KEY); else KEY = localStorage.getItem(LS) || ''; } catch(e) {}
+if (location.hash) history.replaceState(null, '', location.pathname);   // لا يبقى المفتاح ظاهرًا في شريط العنوان
+let D = null;
+
+async function load(){
+  if (!KEY){ $('#gate').hidden = false; return; }
+  $('#rf').disabled = true; $('#rf').textContent = '… جارٍ التحديث';
+  try{
+    const r = await fetch(ENDPOINT + '?admin=' + encodeURIComponent(KEY) + '&t=' + Date.now(), {cache:'no-store'});
+    const j = await r.json();
+    if (!j.ok){ if (j.error === 'key'){ try{localStorage.removeItem(LS);}catch(e){} KEY=''; $('#app').hidden = true; $('#gate').hidden = false; $('#kerr').hidden = false; return; } throw new Error(j.error); }
+    D = j; render(); $('#gate').hidden = true; $('#app').hidden = false;
+  }catch(e){ $('#upd').textContent = 'تعذّر جلب البيانات، أعد المحاولة.'; }
+  finally{ $('#rf').disabled = false; $('#rf').textContent = '⟳ تحديث'; }
+}
+
+function render(){
+  const n = D.n;
+  const t = new Date(D.now);
+  $('#upd').textContent = 'آخر تحديث: ' + t.toLocaleString('ar-SA-u-nu-arab', {weekday:'long', hour:'numeric', minute:'2-digit'});
+  $('#sh').href = D.sheet; $('#sh').hidden = false;
+  // المؤشرات
+  $('#kN').innerHTML = ar(n) + ' <small>من ' + ar(D.target) + ' مستهدف</small>';
+  $('#kNb').style.width = Math.min(100, pct(n, D.staff)) + '%';
+  $('#kNt').style.right = pct(D.target, D.staff) + '%';
+  $('#kNs').textContent = n >= D.target ? 'بلغ الحد الأدنى المستهدف' : 'يبقى ' + ar(D.target - n) + ' للحد الأدنى (العلامة الذهبية)';
+  $('#kP').textContent = ar(pct(n, D.staff)) + '٪';
+  $('#kPs').textContent = ar(n) + ' من ' + ar(D.staff) + ' في الكادر';
+  tick();
+  const mf = D.mail.failed.length;
+  $('#kM').innerHTML = ar(D.mail.sent) + ' <small>أُرسلت</small>';
+  $('#kMs').innerHTML = mf ? '<span style="color:var(--bad)">' + ar(mf) + ' لم تُرسل (التفاصيل في المتابعة)</span>' : 'لا رسائل متعذّرة';
+  // المقترحات
+  const L = D.logos.map(l => ({...l, first: l.ranks[0], avg: n ? (l.ranks[0]*1+l.ranks[1]*2+l.ranks[2]*3+l.ranks[3]*4)/n : 0}))
+    .sort((a,b) => b.borda - a.borda || b.first - a.first);
+  const cols = ['var(--a5)','var(--a4)','var(--a3)','var(--a2)'];
+  $('#logos').innerHTML = n ? L.map((l,i) => `
+    <div class="lg${i===0?' top':''}">
+      <img src="../${l.code}.png" alt="">
+      <div class="hd"><span class="pos">${ar(i+1)}</span><span class="nm">${esc(l.name)}</span>
+        <span class="meta">الأول عند <b>${ar(l.first)}</b> · متوسط رتبته <b>${ar(l.avg.toFixed(2))}</b> · رآه غير مناسب <b style="color:${l.veto?'var(--bad)':'inherit'}">${ar(l.veto)}</b></span></div>
+      <div><div class="bar"><div class="tr"><i style="width:${pct(l.borda, 4*n)}%"></i></div><span class="p">${ar(pct(l.borda, 4*n))}٪</span></div>
+        <div class="dist">${l.ranks.map((k,j) => k ? `<i style="width:${pct(k,n)}%;background:${cols[j]}" title="${['الأول','الثاني','الثالث','الرابع'][j]}: ${k}"></i>` : '').join('')}</div></div>
+    </div>`).join('') : '<p class="empty">لا أصوات بعد.</p>';
+  const notes = [];
+  if (n){
+    const byFirst = [...L].sort((a,b) => b.first - a.first);
+    if (byFirst[0].code !== L[0].code && byFirst[0].first > L[0].first) notes.push(`صاحب أعلى النقاط «${L[0].name}» ليس صاحب أكثر المراتب الأولى («${byFirst[0].name}»)؛ اعرض الأمرين على اللجنة.`);
+    if (D.allVeto) notes.push(`${ar(D.allVeto)} رأى أن المقترحات الأربعة جميعها غير مقبولة.`);
+  }
+  $('#lnote').hidden = !notes.length; $('#lnote').innerHTML = notes.map(esc).join('<br>');
+  // الأسباب
+  const maxW = Math.max(1, ...D.why.flatMap(w => w.by));
+  $('#why').innerHTML = '<tr><th>السبب</th>' + D.logos.map(l => `<th>${esc(l.name)}</th>`).join('') + '<th>المجموع</th></tr>' +
+    D.why.map(w => { const s = w.by.reduce((a,b)=>a+b,0);
+      return `<tr><td>${esc(w.text)}${w.crit?` <span class="empty">(${esc(w.crit)})</span>`:''}</td>` +
+        w.by.map(k => `<td><span class="c" style="background:${k?`color-mix(in srgb, var(--teal2) ${20+Math.round(60*k/maxW)}%, transparent)`:'transparent'};color:${k/maxW>.6?'#fff':'inherit'}">${k?ar(k):'·'}</span></td>`).join('') +
+        `<td><b class="kufi">${ar(s)}</b></td></tr>`; }).join('');
+  // الشعار النصي
+  const sc = ['var(--a1)','var(--a2)','var(--a3)','var(--a4)','var(--a5)'];
+  $('#slogan').innerHTML = D.slogan.map((s,k) => { const last = k === D.slogan.length-1, ap = pct(s.agree, s.n);
+    return `<div class="st${last?' key':''}"><div class="q"><span>${ar(k+1)}) ${esc(s.text)}</span>
+      <b>${s.n ? `موافقة ${ar(ap)}٪ · متوسط ${ar((s.sum/s.n).toFixed(2))}` : 'لا إجابات'}${s.na?` · لا أعرف ${ar(s.na)}`:''}${last&&s.n?(ap>=67?' ✓ يبلغ الثلثين':' — دون الثلثين'):''}</b></div>
+      <div class="sb">${[4,3,2,1,0].map(v => s.dist[v] ? `<i style="width:${pct(s.dist[v],s.n)}%;background:${sc[v]};display:block;height:100%" title="${s.dist[v]}"></i>` : '').join('')}</div></div>`; }).join('');
+  // المتابعة
+  $('#nvN').textContent = '(' + ar(D.notVoted.length) + ')';
+  $('#vN').textContent = '(' + ar(D.voted.length) + ')';
+  $('#nv').innerHTML = D.notVoted.length ? D.notVoted.map(x => `<span class="chip">${esc(x)}</span>`).join('') : '<p class="empty">صوّت الجميع.</p>';
+  const failed = new Set(D.mail.failed.map(f => f.name));
+  $('#v').innerHTML = D.voted.length ? D.voted.map(x => `<span class="chip ${failed.has(x.name)?'bad':'ok'}" title="${failed.has(x.name)?'لم تصله رسالة التأكيد':''}">${esc(x.name)}<small>${dd(x.day)}</small></span>`).join('') : '<p class="empty">لا أحد بعد.</p>';
+  const dk = Object.keys(D.days).sort(), dm = Math.max(1, ...Object.values(D.days));
+  $('#days').innerHTML = dk.length ? dk.map(d => `<div><b>${ar(D.days[d])}</b><i style="height:${Math.round(60*D.days[d]/dm)}px"></i>${dd(d)}</div>`).join('') : '<p class="empty">لا أصوات بعد.</p>';
+  $('#mf').innerHTML = D.mail.failed.length ? '<h3 class="kufi" style="margin:16px 0 6px;font-size:15px;color:var(--bad)">لم تصلهم رسالة التأكيد</h3><div class="chips">' +
+    D.mail.failed.map(f => `<span class="chip bad">${esc(f.name)}<small>${esc(f.status.replace('تعذّر: ',''))}</small></span>`).join('') + '</div>' : '';
+  // النصوص
+  const kinds = ['سبب آخر للاختيار','سبب عدم المناسبة','صياغة بديلة للشعار النصي','ملاحظة للمصمم'];
+  $('#texts').innerHTML = D.texts.length ? kinds.map(k => { const xs = D.texts.filter(x => x.kind === k); if (!xs.length) return '';
+    return `<div class="kind">${k} (${ar(xs.length)})</div>` + xs.map(x => `<div class="tx"><div class="w">${esc(x.name)} · اختار أولًا «${esc(x.first)}»${x.veto?` · غير مناسب: ${esc(x.veto)}`:''}</div><p>${esc(x.text)}</p></div>`).join(''); }).join('')
+    : '<p class="empty">لم يكتب أحد شيئًا بعد.</p>';
+}
+
+function tick(){
+  if (!D) return;
+  const ms = new Date(D.deadline) - new Date();
+  if (ms <= 0){ $('#kT').textContent = 'انتهى التصويت'; return; }
+  const h = Math.floor(ms/36e5), d = Math.floor(h/24), m = Math.floor(ms/6e4)%60;
+  $('#kT').textContent = (d ? ar(d) + ' يوم و' : '') + ar(h%24) + ' ساعة' + (d ? '' : ' و' + ar(m) + ' دقيقة');
+}
+setInterval(tick, 30000);
+setInterval(() => { if (KEY && document.visibilityState === 'visible') load(); }, 120000);
+
+$('#rf').addEventListener('click', load);
+$('#cp').addEventListener('click', async () => {
+  if (!D) return;
+  const txt = 'تذكير بالتصويت على شعار المدرسة الجديد (آخر موعد الخميس ٥ عصرًا):\nhttps://onais2007.github.io/imam-surveys/logo-vote/\n\nلم يصوّت بعد:\n' + D.notVoted.map(x => '- ' + x).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('#cp').textContent = 'نُسخت ✓'; } catch(e) { prompt('انسخ النص:', txt); }
+  setTimeout(() => $('#cp').textContent = 'نسخ الأسماء للتذكير', 2500);
+});
+$('#kgo').addEventListener('click', () => { KEY = $('#kin').value.trim(); try{ localStorage.setItem(LS, KEY); }catch(e){} $('#kerr').hidden = true; load(); });
+load();
+</script>
+</body>
+</html>
