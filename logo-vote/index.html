@@ -442,6 +442,12 @@ function paintName(){ $('#qName').classList.toggle('ok', nameOk()); if(nameOk())
 if(D.teachers.length){ $('#nmL').textContent='اختر اسمك من القائمة';
   $('#nmBox').innerHTML = `<select id="nm"><option value="">اختر اسمك…</option>${D.teachers.map(t=>`<option>${esc(t)}</option>`).join('')}</select>`; }
 $('#nm').value=S.n; ['input','change'].forEach(ev=>$('#nm').addEventListener(ev,e=>{ S.n=e.target.value; save(); paintName(); progress(); }));
+/* من صوّت يختفي اسمه من القائمة (والسكربت يرفض التكرار على أي حال) */
+function dropNames(list){ const sel=$('#nm'); if(!sel || sel.tagName!=='SELECT') return;
+  [...sel.options].forEach(o=>{ if(o.value && list.includes(o.value)) o.remove(); });
+  if(S.n && list.includes(S.n)){ S.n=''; sel.value=''; save(); paintName(); progress(); } }
+if(D.teachers.length && ENDPOINT && ENDPOINT.indexOf('__')!==0){
+  fetch(ENDPOINT+'?voted=1',{cache:'no-store'}).then(r=>r.json()).then(j=>{ if(j && Array.isArray(j.voted)) dropNames(j.voted); }).catch(()=>{}); }
 
 /* التقدم: الاسم + الترتيب + السبب + المقترح غير المناسب + 5 عبارات = 9 */
 function steps(){ return [
