@@ -122,12 +122,28 @@ body.lock{overflow:hidden}
 .summary span.e{background:var(--warn);border:1px dashed var(--warnb)}
 
 /* معايير الاختيار */
-.crit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-@media (max-width:620px){.crit{grid-template-columns:1fr}}
-.crit div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-inline-start:4px solid var(--teal2)}
-.crit b{font-family:var(--kufi);font-size:15px;display:flex;justify-content:space-between;gap:8px}
-.crit b span{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
-.crit p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.wcap{font-family:var(--kufi);font-size:13px;color:var(--mute);margin:12px 0 6px}
+.wbar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;background:var(--card)}
+.wbar span{display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--kufi);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:0 4px}
+.wbar span em{font-style:normal;font-weight:400}
+@media (max-width:700px){.wbar span em{display:none}}
+.wbar span.w10 em{display:none}
+.crit{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.crow{display:flex;gap:8px}
+.tile{position:relative;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.tile .hd2{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tile b{font-family:var(--kufi);font-size:17px;line-height:1.35}
+.tile .w{font-family:var(--kufi);font-weight:700;line-height:1;white-space:nowrap}
+.tile .w small{font-size:.5em;margin-inline-start:2px}
+.tile p{margin:6px 0 0;font-size:14.5px;line-height:1.65}
+.pips{display:flex;gap:4px;margin-top:auto;padding-top:8px}
+.pips i{width:16px;height:8px;border-radius:4px;background:currentColor;opacity:.9}
+.pips i.o{opacity:.22}
+.w25{background:#0B4A57;color:#fff}.w20{background:#0F6E73;color:#fff}.w15{background:#3C9A93;color:#fff}.w10{background:#DCEFEA;color:#0B3F4C;border:1px solid #B9DDD5}
+.wbar .w25{background:#0B4A57;color:#fff}.wbar .w20{background:#0F6E73;color:#fff}.wbar .w15{background:#3C9A93;color:#fff}.wbar .w10{background:#DCEFEA;color:#0B3F4C}
+@media (min-width:701px){ .crit{min-height:560px} .crow{flex:var(--rw) 1 auto} .tile{flex:var(--tw) 1 0} }
+@media (max-width:700px){ .crow{flex-direction:column} .tile{flex:none} }
+.namebox select,.namebox input{font:inherit;font-family:var(--naskh);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin-top:10px}
 input.name{font:inherit;font-family:var(--naskh);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;margin-top:10px}
 input.name:focus{border-color:var(--teal2);outline:none}
 /* البنود والخيارات */
@@ -210,9 +226,17 @@ textarea:focus{border-color:var(--teal2);outline:none}
 <main class="wrap">
   <section class="panel letter" id="intro"></section>
 
+  <section class="panel namebox" id="secName">
+    <h2>قبل أن تبدأ</h2>
+    <article class="q" id="qName" style="margin:0"><div class="top"><div class="no">✓</div><label class="txt" for="nm" id="nmL">اكتب اسمك الثلاثي</label></div>
+      <div id="nmBox"><input id="nm" type="text" maxlength="80" autocomplete="name"></div></article>
+  </section>
+
   <section class="panel" id="secCrit">
     <h2>معايير الاختيار: اقرأها قبل أن ترتّب</h2>
-    <p style="margin:0">هذه المعايير الستة هي التي تفاضل بها لجنة التميز بين المقترحات. انظر إلى كل شعار من خلالها، وأعطِ الوزن الأكبر لما وزنه أكبر.</p>
+    <p style="margin:0">هذه المعايير الستة هي التي تفاضل بها لجنة التميز بين المقترحات. انظر إلى كل شعار من خلالها، وأعطِ الوزن الأكبر للشعار الذي ترى أنه الأعلى في ذلك المعيار.</p>
+    <div class="wcap">ليست المعايير متساوية: من كل 100 درجة في الحكم على الشعار، هكذا تتوزع الدرجات (كل شَرطة = 5 درجات):</div>
+    <div class="wbar" id="wbar" aria-hidden="true"></div>
     <div class="crit" id="crit"></div>
   </section>
 
@@ -224,7 +248,7 @@ textarea:focus{border-color:var(--teal2);outline:none}
   </section>
 
   <section class="axis" id="secWhy">
-    <div class="axh"><div class="num">2</div><h3>لماذا اخترت الأول؟</h3></div>
+    <div class="axh"><div class="num">2</div><h3 id="whyH">لماذا اخترت الأول؟</h3></div>
     <article class="q" id="qWhy"><div class="top"><div class="no">2</div><div class="txt" id="whyT">ما الذي جعلك تضع هذا الشعار في المرتبة الأولى؟ <span class="note">(اختر كل ما ينطبق)</span></div></div>
       <div class="checks" id="why" role="group" aria-labelledby="whyT"></div>
       <label class="f" for="whyO" id="whyOL" hidden>اذكر السبب<textarea id="whyO" maxlength="600"></textarea></label>
@@ -235,12 +259,15 @@ textarea:focus{border-color:var(--teal2);outline:none}
     <div class="axh"><div class="num">3</div><h3>هل بين المقترحات ما لا يناسب المدرسة؟</h3></div>
     <article class="q" id="qVeto"><div class="top"><div class="no">3</div><div class="txt" id="vetoT">هل ترى أن أحد المقترحات لا يصلح شعارًا لمدرستنا مهما طُوِّر؟</div></div>
       <div class="checks single" id="veto" role="radiogroup" aria-labelledby="vetoT"></div>
-      <label class="f" for="vetoO" id="vetoOL" hidden><span>ما الذي يجعله غير مناسب؟ <span class="note">(اختياري)</span></span><textarea id="vetoO" maxlength="600"></textarea></label>
+      <label class="f" for="vetoO" id="vetoOL" hidden><span id="vetoOT">ما الذي يجعله غير مناسب؟ <span class="note">(اختياري)</span></span><textarea id="vetoO" maxlength="600"></textarea></label>
     </article>
   </section>
 
+  <section class="panel" id="openSec"><h2>ملاحظة للمصمم عن الشعار <span class="note">(اختيارية)</span></h2>
+    <label class="f" for="note">ما الذي تودّ أن يراعيه المصمم عند صقل الشعار الذي سيُختار؟<textarea id="note" maxlength="1500"></textarea></label>
+  </section>
   <section class="axis" id="secSlogan">
-    <div class="axh"><div class="num">4</div><h3>الشعار النصي</h3><div class="cnt" id="sloCnt"></div></div>
+    <div class="axh"><div class="num">4</div><h3>الشعار النصي <span dir="ltr" style="font-size:.8em;color:var(--mute)">(slogan)</span></h3><div class="cnt" id="sloCnt"></div></div>
     <p class="lead">مع الشعار المرسوم، نقترح عبارة قصيرة تُعرف بها المدرسة:</p>
     <div class="slogan"><b>نقود التحوّل ونصنع الأثر</b></div>
     <div id="slo1"></div>
@@ -249,14 +276,6 @@ textarea:focus{border-color:var(--teal2);outline:none}
     <label class="f" for="alt"><span>إن كانت لديك صياغة تراها أفضل فاكتبها <span class="note">(اختياري)</span></span><textarea id="alt" maxlength="300"></textarea></label>
   </section>
 
-  <section class="panel" id="openSec"><h2>ملاحظة للمصمم <span class="note">(اختيارية)</span></h2>
-    <label class="f" for="note">ما الذي تودّ أن يراعيه المصمم عند صقل الشعار الذي سيُختار؟<textarea id="note" maxlength="1500"></textarea></label>
-  </section>
-  <section class="axis" id="secName">
-    <div class="axh"><div class="num">5</div><h3>اسمك</h3></div>
-    <article class="q" id="qName"><div class="top"><div class="no">9</div><label class="txt" for="nm">اكتب اسمك الثلاثي</label></div>
-      <input class="name" id="nm" type="text" maxlength="80" autocomplete="name"></article>
-  </section>
   <section class="panel send" id="send">
     <h2>الإرسال</h2>
     <div id="missWrap"></div>
@@ -300,6 +319,7 @@ const D = {
  why:[["W1","يعبّر عن رسالة المدرسة وتحوّل الطالب"],["W2","مميز ولا يشبه شعارات المدارس المعتادة"],["W3","بسيط ومتناسق وسهل التذكر"],["W4","يصلح للمطبوعات واللوحات والزي، ويبقى واضحًا بحجم صغير"],["W5","يمكن تحريكه في مقاطع الفيديو حركةً ذات معنى"],["W6","يُشعر من يراه بالطموح والحيوية"],["W7","سبب آخر"]],
  scale:["موافق بشدة","موافق","محايد","غير موافق","غير موافق بشدة","لا ينطبق / لا أعرف"],
  slogan:["معنى العبارة واضح لي من القراءة الأولى.","تعبّر العبارة عن رسالة المدرسة كما أفهمها.","أشعر أن العبارة تتحدث عن الطالب وتحوّله، لا عن المدرسة وحدها.","العبارة سهلة الحفظ والترديد في الإذاعة والمناسبات.","أؤيد اعتماد هذه العبارة شعارًا نصيًا للمدرسة."],
+ teachers:[],   // إن أُضيفت أسماء المعلمين هنا ظهرت قائمة منسدلة بدل خانة الكتابة
  crit:[["الدلالة","25%","هل يحمل قصة مدرستنا ورسالتها تحديدًا: تحوّل الطالب منذ التحاقه حتى تخرّجه إلى مساره؟"],["التفرّد","20%","هل يختلف عن شعارات المدارس المعتادة، فلا يُخلط بغيره؟"],["البساطة والتناسق","20%","هل هو فكرة واحدة واضحة بلا عناصر زائدة، وتُتذكر بعد رؤية واحدة؟"],["الوظيفة","15%","هل يبقى واضحًا بلون واحد وبحجم صغير: الختم، وأيقونة الحساب، والزي؟"],["قابلية التحريك","10%","هل يمكن تحريكه في مقاطع الفيديو حركةً تحمل معنى لا مجرد زينة؟"],["الحيوية","10%","هل يُشعر من يراه بالطموح والتحوّل؟"]]
 };
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbzfKXNxhq6Q56ALmPAKXRPy6EKumIr5wd202GCgsD_Fcc5T7l089iCcYgDSTUcnntHPzA/exec";
@@ -326,7 +346,13 @@ $('#intro').innerHTML = `<h2>رسالة إلى المعلم</h2>${pf.slice(0,-1)
  <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>تُعرض المقترحات على كل معلم بترتيب مختلف، حتى لا يتأثر الرأي بموضع الشعار في الصفحة.</span></div>`;
 
 /* معايير الاختيار */
-$('#crit').innerHTML = D.crit.map(([t,w,q])=>`<div><b>${esc(t)}<span>الوزن ${esc(w)}</span></b><p>${esc(q)}</p></div>`).join('');
+// مساحة كل معيار ولونه وحجم رقمه بقدر وزنه، حتى يُرى الوزن قبل أن يُقرأ
+const CR = D.crit.map(([t,w,q])=>({t,q,w:parseInt(w)}));
+$('#wbar').innerHTML = CR.map(c=>`<span class="w${c.w}" style="flex:${c.w} 1 0">${c.w}%<em>${esc(c.t)}</em></span>`).join('');
+const rows=[[0,1],[2,3],[4,5]];
+$('#crit').innerHTML = rows.map(r=>`<div class="crow" style="--rw:${r.reduce((a,i)=>a+CR[i].w,0)}">${r.map(i=>{const c=CR[i];
+  return `<div class="tile w${c.w}" style="--tw:${c.w}"><div class="hd2"><b>${esc(c.t)}</b><span class="w" style="font-size:${14+c.w*1.25}px">${c.w}<small>%</small></span></div>
+   <p>${esc(c.q)}</p><div class="pips" aria-label="الوزن ${c.w} من 100">${Array.from({length:5},(_,k)=>`<i class="${k<c.w/5?'':'o'}"></i>`).join('')}</div></div>`;}).join('')}</div>`).join('');
 
 /* 1) الترتيب */
 $('#grid').innerHTML = S.ord.map(c=>{ const L=D.logos[c];
@@ -356,7 +382,8 @@ function paintRank(){
   $('#rankCnt').textContent = `${k} / 4`;
   $('#sum').innerHTML = '<span>ترتيبك:</span>' + [1,2,3,4].map(r=>{ const c=CODES.find(k=>S.r[k]===r); return c?`<span>${r}. ${esc(D.logos[c].name)}</span>`:`<span class="e">${r}. لم يُحدد</span>`; }).join('');
   const f = CODES.find(c=>S.r[c]===1);
-  $('#whyT').innerHTML = f ? `ما الذي جعلك تضع «${esc(D.logos[f].name)}» في المرتبة الأولى؟ <span class="note">(اختر كل ما ينطبق)</span>` : `ما الذي جعلك تضع الشعار الأول في مرتبته؟ <span class="note">(اختر كل ما ينطبق، بعد أن ترتّب المقترحات)</span>`;
+  $('#whyH').textContent = f ? `لماذا اخترت «${D.logos[f].name}» للمركز الأول؟` : 'لماذا اخترت الأول؟';
+  $('#whyT').innerHTML = f ? `ما الذي جعلك تختاره؟ <span class="note">(اختر كل ما ينطبق)</span>` : `ما الذي جعلك تختاره؟ <span class="note">(اختر كل ما ينطبق، بعد أن ترتّب المقترحات)</span>`;
 }
 document.querySelectorAll('.lg').forEach(el=>{ const c=el.dataset.c;
   el.querySelectorAll('.rk button').forEach(b=>b.addEventListener('click',()=>{ setRank(c,+b.dataset.r); save(); paintRank(); progress(); })); });
@@ -402,8 +429,9 @@ $('#whyO').value=S.wo; $('#whyO').addEventListener('input',e=>{ S.wo=e.target.va
 /* 3) مقترح غير مناسب */
 $('#veto').innerHTML = `<button type="button" role="radio" aria-pressed="false" data-k="none">لا، كلها مقبولة عندي</button>` +
   S.ord.map(c=>`<button type="button" role="radio" aria-pressed="false" data-k="${c}"><img src="${c}.png" alt="">نعم: ${esc(D.logos[c].name)}</button>`).join('');
+$('#veto').insertAdjacentHTML('beforeend', `<button type="button" role="radio" aria-pressed="false" data-k="all">نعم: جميعها غير مقبولة</button>`);
 function paintVeto(){ $('#veto').querySelectorAll('button').forEach(b=>{ const on=b.dataset.k===S.veto; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on); });
-  $('#vetoOL').hidden = !S.veto || S.veto==='none'; $('#qVeto').classList.toggle('ok', !!S.veto); if(S.veto) $('#qVeto').classList.remove('miss'); }
+  $('#vetoOL').hidden = !S.veto || S.veto==='none'; $('#vetoOT').firstChild.textContent = S.veto==='all' ? 'ما الذي ينقص المقترحات كلها؟ ' : 'ما الذي يجعله غير مناسب؟ '; $('#qVeto').classList.toggle('ok', !!S.veto); if(S.veto) $('#qVeto').classList.remove('miss'); }
 $('#veto').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ S.veto=b.dataset.k; if(S.veto==='none') S.vo=''; $('#vetoO').value=S.vo; save(); paintVeto(); progress(); }));
 $('#vetoO').value=S.vo; $('#vetoO').addEventListener('input',e=>{ S.vo=e.target.value; save(); });
 
@@ -421,17 +449,19 @@ $('#alt').value=S.alt; $('#alt').addEventListener('input',e=>{ S.alt=e.target.va
 $('#note').value=S.note; $('#note').addEventListener('input',e=>{ S.note=e.target.value; save(); });
 
 /* الاسم */
-const nameOk = () => S.n.trim().split(/\s+/).filter(Boolean).length >= 2;
+const nameOk = () => D.teachers.length ? D.teachers.includes(S.n) : S.n.trim().split(/\s+/).filter(Boolean).length >= 2;
 function paintName(){ $('#qName').classList.toggle('ok', nameOk()); if(nameOk()) $('#qName').classList.remove('miss'); }
-$('#nm').value=S.n; $('#nm').addEventListener('input',e=>{ S.n=e.target.value; save(); paintName(); progress(); });
+if(D.teachers.length){ $('#nmL').textContent='اختر اسمك من القائمة';
+  $('#nmBox').innerHTML = `<select id="nm"><option value="">اختر اسمك…</option>${D.teachers.map(t=>`<option>${esc(t)}</option>`).join('')}</select>`; }
+$('#nm').value=S.n; ['input','change'].forEach(ev=>$('#nm').addEventListener(ev,e=>{ S.n=e.target.value; save(); paintName(); progress(); }));
 
-/* التقدم: الترتيب + السبب + المقترح غير المناسب + 5 عبارات + الاسم = 9 */
+/* التقدم: الاسم + الترتيب + السبب + المقترح غير المناسب + 5 عبارات = 9 */
 function steps(){ return [
+  ['qName','الاسم', nameOk()],
   ['secRank','الترتيب', CODES.every(c=>S.r[c])],
   ['qWhy','سبب الاختيار', whyOk()],
   ['qVeto','المقترح غير المناسب', !!S.veto],
-  ...[1,2,3,4,5].map(i=>['s'+i,'العبارة '+(i+3), !!S.s[i]]),
-  ['qName','الاسم', nameOk()] ]; }
+  ...[1,2,3,4,5].map(i=>['s'+i,'العبارة '+(i+3), !!S.s[i]]) ]; }
 function progress(){ const st=steps(), k=st.filter(s=>s[2]).length;
   $('#fill').style.width=(k/st.length*100)+'%'; $('#progT').textContent=`${k} / ${st.length}`;
   $('#sloCnt').textContent = `${[1,2,3,4,5].filter(i=>S.s[i]).length} / 5`; }
@@ -452,6 +482,8 @@ $('#sendBtn').addEventListener('click', async ()=>{
   try{
     const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});
     const j = await r.json();
+    if(!j.ok && j.error==='duplicate'){ btn.disabled=false; btn.textContent='أرسل رأيي';
+      $('#err').textContent='سبق تسجيل رأي بهذا الاسم. إن لم تكن أنت من أرسله، فراجع لجنة التميز.'; $('#err').hidden=false; return; }
     if(!j.ok) throw new Error(j.error||'refused');
     try{ localStorage.setItem(SENT,'1'); localStorage.removeItem(KEY); }catch(e){}
     $('#app').hidden=true; $('#thanks').hidden=false; window.scrollTo(0,0);
