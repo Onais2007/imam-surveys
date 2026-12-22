@@ -78,6 +78,7 @@ td.c{text-align:center;font-family:var(--kufi)}
 .gate input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;direction:ltr;text-align:left}
 .gate button{width:100%;border:0;border-radius:10px;padding:11px;background:var(--teal);color:#fff;font-size:15px;cursor:pointer}
 .err{color:var(--bad);font-size:13.5px}
+.mx .ax{grid-template-columns:minmax(150px,260px) 1fr 110px}
 @media (max-width:760px){ .kpis{grid-template-columns:1fr 1fr} .ax{grid-template-columns:1fr 52px} .ax .tr{grid-column:1/-1;grid-row:2} }
 </style>
 </head>
@@ -103,6 +104,7 @@ td.c{text-align:center;font-family:var(--kufi)}
     <div class="kpis" id="kpis"></div>
     <div id="dupAlert"></div>
     <section class="card"><h2>متوسط كل محور</h2><p class="sub">من ١ إلى ٥، بعد استبعاد «لا ينطبق / لا أعرف». الأحمر أقل من ٣.</p><div id="axes"></div></section>
+    <section class="card"><h2>الرضا والأولوية معًا</h2><p class="sub" id="psub"></p><div id="matrix" class="mx"></div></section>
     <section class="card"><h2>الاستجابات يومًا بيوم</h2><div class="days" id="days"></div></section>
     <section class="card"><h2>العبارات</h2><p class="sub">توزيع الإجابات لكل عبارة، مرتبة من الأضعف متوسطًا.</p>
       <div class="legend" id="legend"></div><div id="items" style="margin-top:8px"></div></section>
@@ -153,6 +155,14 @@ function render(D){
   $('#axes').innerHTML = D.axes.map((a,i)=>{ const m=D.overall[i]; const w = m==null?0:(m-1)/4*100;
     const col = m!=null && m<3 ? 'var(--a1)' : 'linear-gradient(270deg,var(--teal),var(--teal2))';
     return `<div class="ax ${m!=null&&m<3?'low':''}"><div class="nm">${AR(i+1)}. ${esc(a)}</div><div class="tr"><i style="width:${w}%;background:${col}"></i></div><div class="p">${fx(m)}</div></div>`; }).join('');
+
+  // مصفوفة الرضا والأولوية: المحاور مرتبة بنسبة من اختاروها أولوية
+  const pn = D.prioN || 0;
+  $('#psub').textContent = pn ? `نسبة من اختار المحور ضمن أولويتين (من ${AR(pn)} مستجيبًا)، بجانب متوسط رضاه. الأحق بالبدء: أولوية عالية ورضا منخفض.` : 'لا إجابات بعد.';
+  const rows = D.axes.map((a,i)=>({a, i, p: pn? D.prio[i]/pn : 0, m: D.overall[i]})).sort((x,y)=>y.p-x.p);
+  $('#matrix').innerHTML = rows.map(r=>{ const flag = r.p>=0.3 && r.m!=null && r.m<3.5;
+    return `<div class="ax ${flag?'low':''}"><div class="nm">${AR(r.i+1)}. ${esc(r.a)}${flag?' <span style="font-size:11px;background:var(--badbg);color:var(--bad);border-radius:20px;padding:0 8px">ابدأ هنا</span>':''}</div>
+      <div class="tr"><i style="width:${r.p*100}%;background:linear-gradient(270deg,#13294B,#3B5B8C)"></i></div><div class="p" style="line-height:1.3;text-align:center"><bdi>${AR(Math.round(r.p*100))}٪</bdi><br><small style="font-weight:600;color:var(--mute);font-size:11.5px">الرضا <bdi>${fx(r.m)}</bdi></small></div></div>`; }).join('');
 
   const dk = Object.keys(D.days).sort(), dm = Math.max(1, ...Object.values(D.days));
   $('#days').innerHTML = dk.length ? dk.map(k=>`<div><b>${AR(D.days[k])}</b><i style="height:${D.days[k]/dm*80}%"></i><span>${AR(k.slice(5).replace('-','/'))}</span></div>`).join('') : '<p class="hid">لا استجابات بعد.</p>';

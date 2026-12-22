@@ -114,6 +114,13 @@ textarea:focus{border-color:var(--teal2);outline:none}
 .start .btn{font-size:18px;padding:14px 36px}
 @media (max-width:620px){.axlist{grid-template-columns:1fr}}
 .opt{display:inline-block;font-family:var(--kufi);font-size:12px;font-weight:700;color:var(--teal);background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:0 10px;vertical-align:middle}
+.prio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prio button{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 10px;font-family:var(--kufi);font-size:14px;font-weight:600;line-height:1.4}
+.prio button .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--tint);color:var(--navy);display:grid;place-items:center;font-size:13px}
+.prio button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.prio button[aria-pressed="true"] .n{background:#fff;color:var(--teal)}
+.axnote{background:var(--tint);border-radius:10px;padding:8px 12px;font-size:14px;margin:-2px 0 12px}
+@media (max-width:620px){.prio{grid-template-columns:1fr}}
 .foot{text-align:center;font-size:13px;color:var(--mute);margin-top:30px}
 @media (max-width:620px){
   .opts{grid-template-columns:repeat(5,1fr)}
@@ -147,7 +154,8 @@ textarea:focus{border-color:var(--teal2);outline:none}
   <div class="step" id="step0"><section class="panel letter" id="intro"></section></div>
   <div id="axes"></div>
   <div class="step" id="stepLast">
-  <section class="panel" id="openSec"><h2>أسئلة مفتوحة <span class="note">(اختيارية)</span></h2><div id="open"></div></section>
+  <section class="panel" id="prioSec"><h2>بأيّ محور نبدأ؟</h2><p class="note" style="margin:-4px 0 12px">اختر <b>محورين</b> تريد أن تبدأ المدرسة بتحسينهما.</p><div id="prio" class="prio"></div><p class="err" id="prioErr" role="alert" hidden></p></section>
+  <section class="panel" id="openSec"><h2>أسئلة مفتوحة <span class="note">(اختيارية)</span></h2><p class="note warnline" style="margin:-4px 0 12px">تجنّب ذكر أسماء أو تفاصيل تدل عليك أو على زميل.</p><div id="open"></div></section>
   <section class="panel" id="demoSec"><h2>بيانات عامة <span class="opt">اختيارية</span></h2><p class="note" style="margin:-4px 0 12px">يمكنك تجاوز هذين السؤالين والإرسال مباشرة.</p><div id="demo"></div><p class="note" id="demoNote"></p></section>
   <section class="panel send" id="send">
     <h2>الإرسال</h2>
@@ -188,7 +196,7 @@ function showClosed(){ $('#app').hidden=true; $('#thanks').hidden=true; $('#clos
 const VAL = [['5',0],['4',1],['3',2],['2',3],['1',4],['NA',5]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S = {a:{}, o:['','',''], x:'', y:''};
+let S = {a:{}, o:['','',''], x:'', y:'', p:[]};
 try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); if(o && o.a) S = Object.assign(S, o); } }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
 let sentBefore = false; try{ sentBefore = localStorage.getItem(SENT) === '1'; }catch(e){}
@@ -208,6 +216,7 @@ let html='', n=0;
 D.axes.forEach((a,ai)=>{
   const its = D.items.filter(it=>it[0]===ai+1);
   html += `<section class="axis step" id="ax${ai+1}"><div class="axh"><div class="num">${ai+1}</div><h3>${esc(a)}</h3><div class="cnt" id="axc${ai+1}"></div></div>`;
+  if(a.indexOf('تقييم الأداء')===0) html += `<p class="axnote">أجب عن آخر تقييم أداء تلقيته في هذه المدرسة، وإن لم تتلقَّ تقييمًا فيها فاختر «لا ينطبق / لا أعرف».</p>`;
   its.forEach(it=>{ n++; const i=n;
     html += `<article class="q" id="q${i}" data-i="${i}"><div class="top"><div class="no">${i}</div><div class="txt" id="t${i}">${esc(it[1])}</div></div>
       <div class="opts" role="radiogroup" aria-labelledby="t${i}">${VAL.map(([v,k])=>`<button type="button" role="radio" data-v="${v}" class="${v==='NA'?'na':''}" aria-pressed="false" aria-checked="false">${esc(D.scale[k])}</button>`).join('')}</div></article>`; });
@@ -226,6 +235,15 @@ document.querySelectorAll('.q').forEach(q=>{ const i=+q.dataset.i;
     const ax=D.items[i-1][0]; if(axisIds(ax).every(j=>S.a[j])) $('#axerr'+ax).hidden=true; }));
   paint(i); });
 progress();
+
+/* الأولويات: محوران */
+if(!Array.isArray(S.p)) S.p=[];
+$('#prio').innerHTML = D.axes.map((a,ai)=>`<button type="button" data-p="${ai+1}" aria-pressed="false"><span class="n">${ai+1}</span>${esc(a)}</button>`).join('');
+function paintP(){ document.querySelectorAll('#prio button').forEach(b=>b.setAttribute('aria-pressed', S.p.includes(+b.dataset.p))); }
+document.querySelectorAll('#prio button').forEach(b=>b.addEventListener('click',()=>{ const n=+b.dataset.p;
+  if(S.p.includes(n)) S.p=S.p.filter(x=>x!==n); else { if(S.p.length>=2) S.p.shift(); S.p.push(n); }
+  save(); paintP(); if(S.p.length===2) $('#prioErr').hidden=true; }));
+paintP();
 
 /* الأسئلة المفتوحة والبيانات العامة */
 $('#open').innerHTML = D.open.map((q,k)=>`<label class="f" for="o${k}">${k+1}. ${esc(q)}<textarea id="o${k}" maxlength="1500"></textarea></label>`).join('');
@@ -273,9 +291,10 @@ $('#sendBtn').addEventListener('click', async ()=>{
     $('#missWrap').querySelectorAll('a').forEach(l=>l.addEventListener('click',ev=>{ ev.preventDefault(); const i=+l.dataset.q; show(D.items[i-1][0]); $('#q'+i).scrollIntoView({block:'center'}); }));
     return; }
   $('#missWrap').innerHTML='';
+  if(S.p.length<2){ $('#prioErr').textContent='اختر محورين في سؤال «بأيّ محور نبدأ؟».'; $('#prioErr').hidden=false; $('#prioSec').scrollIntoView({block:'center'}); return; }
   if(isClosed()){ showClosed(); return; }
   if(!ENDPOINT || ENDPOINT.indexOf('__')===0){ $('#err').textContent='الصفحة لم تُربط بعد بجدول الاستجابات. أبلغ لجنة التميز.'; $('#err').hidden=false; return; }
-  const body = {v:D.version, a:Array.from({length:TOT},(_,k)=>S.a[k+1]), o:S.o.map(s=>(s||'').trim()), x:S.x, y:S.y};
+  const body = {v:D.version, a:Array.from({length:TOT},(_,k)=>S.a[k+1]), o:S.o.map(s=>(s||'').trim()), x:S.x, y:S.y, p:S.p.slice(0,2)};
   const btn=$('#sendBtn'); btn.disabled=true; btn.textContent='جارٍ الإرسال...';
   try{
     const r = await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(body)});
