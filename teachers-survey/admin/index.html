@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة المشرف — استبانة رضا المعلمين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{
+  --navy:#13294B; --teal:#0F6E73; --teal2:#2E9E86; --gold:#C9A04A;
+  --bg:#F3F7F6; --card:#fff; --ink:#1B2A2A; --mute:#5B6B6A; --line:#D5E3E0; --tint:#E4F1EE; --bad:#B42318; --badbg:#FDECEA;
+  --a5:#0E6B6B; --a4:#2E9E86; --a3:#B8C4C2; --a2:#E0884A; --a1:#C2513A; --na:#8A9694;
+  --kufi:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif; --naskh:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--naskh);font-size:15.5px;line-height:1.7}
+h1,h2,h3,button,.kufi{font-family:var(--kufi)}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+.hero{background:linear-gradient(135deg,#0A4F55 0%,#0F6E73 60%,#13294B 100%);color:#fff}
+.hero .wrap{padding-block:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero img{height:46px}
+.hero h1{margin:0;font-size:22px;line-height:1.4}
+.hero p{margin:2px 0 0;opacity:.85;font-size:13.5px}
+.hero .sp{flex:1}
+.btn{border:1px solid #ffffff66;background:#ffffff1a;color:#fff;border-radius:10px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.btn:hover{background:#ffffff33}
+.btn.l{border-color:var(--line);background:var(--card);color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .t{font-size:13px;color:var(--mute);font-family:var(--kufi)}
+.kpi .v{font-family:var(--kufi);font-weight:700;font-size:28px;color:var(--teal);line-height:1.3}
+.kpi .v small{font-size:15px;color:var(--mute);font-weight:600}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.kpi.warn .v{color:var(--bad)}
+.prog{position:relative;height:9px;background:var(--tint);border-radius:9px;margin-top:8px}
+.prog i{position:absolute;inset-block:0;right:0;background:var(--teal2);border-radius:9px}
+.prog b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.card .sub{margin:0 0 12px;color:var(--mute);font-size:13.5px}
+.ax{display:grid;grid-template-columns:minmax(150px,230px) 1fr 52px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ax:first-of-type{border-top:0}
+.ax .nm{font-family:var(--kufi);font-weight:600;font-size:14px}
+.ax .tr{height:14px;background:var(--tint);border-radius:14px;position:relative;overflow:hidden}
+.ax .tr i{position:absolute;inset-block:0;right:0;border-radius:14px}
+.ax .p{font-family:var(--kufi);font-weight:700;text-align:left}
+.ax.low .p{color:var(--bad)}
+.it{padding:9px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it .hd{display:flex;gap:10px;align-items:baseline}
+.it .code{font-family:var(--kufi);font-size:12px;background:var(--tint);color:var(--teal);border-radius:20px;padding:0 9px;flex:none}
+.it .tx{flex:1;font-size:14.5px}
+.it .mn{font-family:var(--kufi);font-weight:700;font-size:13px;flex:none}
+.dist{display:flex;height:12px;border-radius:12px;overflow:hidden;margin-top:6px;background:var(--tint)}
+.dist i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:var(--c);vertical-align:-1px}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-family:var(--kufi);font-weight:600;font-size:14.5px;color:var(--navy)}
+.ans{margin:8px 0 0;padding:0;list-style:none}
+.ans li{background:var(--bg);border-radius:10px;padding:7px 12px;margin-top:6px;font-size:14.5px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-top:1px solid var(--line);padding:7px 8px;text-align:right}
+th{font-family:var(--kufi);font-weight:600;color:var(--mute);font-size:12.5px}
+td.c{text-align:center;font-family:var(--kufi)}
+.hid{color:var(--mute);font-size:12.5px}
+.days{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:8px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.days i{display:block;width:70%;max-width:46px;background:var(--teal2);border-radius:6px 6px 0 0}
+.days b{font-family:var(--kufi);color:var(--ink)}
+.alert{background:var(--badbg);border:1px solid #F2B8B5;color:var(--bad);border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+.gate{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.gate input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:10px 0;direction:ltr;text-align:left}
+.gate button{width:100%;border:0;border-radius:10px;padding:11px;background:var(--teal);color:#fff;font-size:15px;cursor:pointer}
+.err{color:var(--bad);font-size:13.5px}
+@media (max-width:760px){ .kpis{grid-template-columns:1fr 1fr} .ax{grid-template-columns:1fr 52px} .ax .tr{grid-column:1/-1;grid-row:2} }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <img src="../school-white.png" alt="">
+  <div><h1>لوحة المشرف — استبانة رضا المعلمين</h1><p id="upd">لجنة التميز · ثانوية الإمام محمد بن سعود</p></div>
+  <div class="sp"></div>
+  <button class="btn" id="refresh" type="button" hidden>تحديث</button>
+  <button class="btn" id="logout" type="button" hidden>خروج</button>
+</div></header>
+
+<div class="wrap">
+  <form class="gate" id="gate">
+    <h2 style="margin:0;font-size:18px">الدخول إلى لوحة المشرف</h2>
+    <p class="sub" style="margin:4px 0 0;color:var(--mute);font-size:13.5px">أدخل مفتاح اللوحة. يُحفظ على هذا الجهاز فقط.</p>
+    <input id="k" type="password" autocomplete="current-password" placeholder="المفتاح" required>
+    <button type="submit">دخول</button>
+    <p class="err" id="kerr" hidden>المفتاح غير صحيح.</p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div id="dupAlert"></div>
+    <section class="card"><h2>متوسط كل محور</h2><p class="sub">من ١ إلى ٥، بعد استبعاد «لا ينطبق / لا أعرف». الأحمر أقل من ٣.</p><div id="axes"></div></section>
+    <section class="card"><h2>الاستجابات يومًا بيوم</h2><div class="days" id="days"></div></section>
+    <section class="card"><h2>العبارات</h2><p class="sub">توزيع الإجابات لكل عبارة، مرتبة من الأضعف متوسطًا.</p>
+      <div class="legend" id="legend"></div><div id="items" style="margin-top:8px"></div></section>
+    <section class="card"><h2>مقارنة الفئات</h2><p class="sub" id="gsub"></p><div style="overflow-x:auto"><table id="groups"></table></div></section>
+    <section class="card"><h2>الإجابات المفتوحة</h2><p class="sub">تُعرض بترتيب عشوائي، لا بترتيب الإرسال.</p><div id="open"></div></section>
+  </div>
+</div>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyp4xUPmk7GrTsY3hWA07_ykDr-gcP6QHPDhU0WTck9__VnaGRzJAWomn2m3O6rtYVLfQ/exec";
+const LS = 'teachers-survey-admin-key';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const fx = (n, d=2) => n == null ? '—' : AR(n.toFixed(d));
+const VALS = [['5','موافق بشدة','--a5'],['4','موافق','--a4'],['3','محايد','--a3'],['2','غير موافق','--a2'],['1','غير موافق بشدة','--a1'],['NA','لا ينطبق / لا أعرف','--na']];
+let KEY = ''; try{ KEY = localStorage.getItem(LS) || ''; }catch(e){}
+
+async function load(){
+  $('#refresh').textContent = 'جارٍ التحديث...';
+  try{
+    const r = await fetch(ENDPOINT + '?action=stats&key=' + encodeURIComponent(KEY));
+    const D = await r.json();
+    if(!D.ok){ if(D.error === 'key'){ try{localStorage.removeItem(LS);}catch(e){} KEY=''; $('#app').hidden=true; $('#gate').hidden=false; $('#kerr').hidden=false;
+      $('#refresh').hidden=$('#logout').hidden=true; return; } throw new Error(D.error); }
+    $('#gate').hidden = true; $('#app').hidden = false; $('#refresh').hidden = $('#logout').hidden = false;
+    render(D);
+  }catch(e){ alert('تعذّر جلب البيانات. تأكد من الاتصال ثم اضغط «تحديث».'); }
+  finally{ $('#refresh').textContent = 'تحديث'; }
+}
+
+function mean(d){ let s=0,n=0; ['5','4','3','2','1'].forEach(v=>{ s+=(+v)*d[v]; n+=d[v]; }); return n? s/n : null; }
+
+function render(D){
+  $('#upd').textContent = 'آخر تحديث: ' + AR(D.updated) + ' · لجنة التميز';
+  const pct = D.staff ? D.n / D.staff : 0;
+  const naAll = D.items.reduce((s,it)=>s+it.d.NA,0), cells = D.items.length * D.n;
+  $('#kpis').innerHTML = `
+   <div class="kpi"><div class="t">الاستجابات</div><div class="v">${AR(D.n)} <small>من ${AR(D.staff)}</small></div>
+     <div class="prog"><i style="width:${Math.min(100,pct*100)}%"></i><b style="right:${D.target/D.staff*100}%"></b></div>
+     <div class="s">المستهدف ${AR(D.target)} (٧٠٪)، والخط الذهبي يحدده</div></div>
+   <div class="kpi"><div class="t">نسبة الاستجابة</div><div class="v">${AR(Math.round(pct*100))}٪</div><div class="s">${D.n>=D.target?'بلغت الحد الأدنى للعينة':'باقٍ '+AR(D.target-D.n)+' للحد الأدنى'}</div></div>
+   <div class="kpi"><div class="t">«لا ينطبق / لا أعرف»</div><div class="v">${cells?AR(Math.round(naAll/cells*100)):'٠'}٪</div><div class="s">من مجموع الإجابات</div></div>
+   <div class="kpi ${D.duplicates?'warn':''}"><div class="t">استجابات مكررة تمامًا</div><div class="v">${AR(D.duplicates)}</div><div class="s">نفس الإجابات في كل العبارات</div></div>`;
+  $('#dupAlert').innerHTML = D.duplicates ? `<div class="alert">ظهرت ${AR(D.duplicates)} استجابة مطابقة لأخرى في العبارات الـ٤٦ كلها. قد يكون ذلك صدفة، لكنه قد يعني أن أحدًا أرسل أكثر من مرة. راجعها في جدول الاستجابات قبل التحليل.</div>` : '';
+  if(D.n > D.staff) $('#dupAlert').innerHTML += `<div class="alert">عدد الاستجابات (${AR(D.n)}) أكبر من عدد المستهدفين (${AR(D.staff)}).</div>`;
+
+  $('#axes').innerHTML = D.axes.map((a,i)=>{ const m=D.overall[i]; const w = m==null?0:(m-1)/4*100;
+    const col = m!=null && m<3 ? 'var(--a1)' : 'linear-gradient(270deg,var(--teal),var(--teal2))';
+    return `<div class="ax ${m!=null&&m<3?'low':''}"><div class="nm">${AR(i+1)}. ${esc(a)}</div><div class="tr"><i style="width:${w}%;background:${col}"></i></div><div class="p">${fx(m)}</div></div>`; }).join('');
+
+  const dk = Object.keys(D.days).sort(), dm = Math.max(1, ...Object.values(D.days));
+  $('#days').innerHTML = dk.length ? dk.map(k=>`<div><b>${AR(D.days[k])}</b><i style="height:${D.days[k]/dm*80}%"></i><span>${AR(k.slice(5).replace('-','/'))}</span></div>`).join('') : '<p class="hid">لا استجابات بعد.</p>';
+
+  $('#legend').innerHTML = VALS.map(([v,l,c])=>`<span style="--c:var(${c})">${l}</span>`).join('');
+  const its = D.items.map(it=>({...it, m: mean(it.d), n: Object.values(it.d).reduce((a,b)=>a+b,0)}))
+                     .sort((a,b)=>(a.m??9)-(b.m??9));
+  $('#items').innerHTML = its.map(it=>`<div class="it"><div class="hd"><span class="code">${esc(it.code)}</span><span class="tx">${esc(it.text)}</span><span class="mn" style="color:${it.m!=null&&it.m<3?'var(--bad)':'var(--teal)'}">${fx(it.m)}</span></div>
+     <div class="dist">${VALS.map(([v,,c])=>it.n&&it.d[v]?`<i title="${it.d[v]}" style="width:${it.d[v]/it.n*100}%;background:var(${c})"></i>`:'').join('')}</div></div>`).join('');
+
+  $('#gsub').textContent = `متوسط كل محور لكل فئة. لا تُعرض نتيجة فئة يقل أفرادها عن ${AR(D.minGroup)}، حفاظًا على عدم كشف الهوية.`;
+  const g = D.groups.filter(x=>x.v!=='لم يُجب').sort((a,b)=>a.q.localeCompare(b.q,'ar'));
+  $('#groups').innerHTML = `<tr><th>الفئة</th><th>العدد</th>${D.axes.map((a,i)=>`<th title="${esc(a)}">م${AR(i+1)}</th>`).join('')}</tr>` +
+    g.map(x=>`<tr><td>${esc(x.q)}: <b>${esc(x.v)}</b></td><td class="c">${AR(x.n)}</td>${x.means? x.means.map(m=>`<td class="c" style="color:${m!=null&&m<3?'var(--bad)':'inherit'}">${fx(m)}</td>`).join('') : `<td colspan="${D.axes.length}" class="hid">محجوبة (أقل من ${AR(D.minGroup)})</td>`}</tr>`).join('');
+
+  $('#open').innerHTML = D.open.map((o,k)=>`<details ${k===0?'open':''}><summary>${esc(o.q)} (${AR(o.a.length)})</summary><ul class="ans">${o.a.length? o.a.map(t=>`<li>${esc(t)}</li>`).join('') : '<li class="hid">لا إجابات بعد.</li>'}</ul></details>`).join('');
+}
+
+$('#gate').addEventListener('submit', e=>{ e.preventDefault(); KEY = $('#k').value.trim(); $('#kerr').hidden = true; try{ localStorage.setItem(LS, KEY); }catch(e){} load(); });
+$('#refresh').addEventListener('click', load);
+$('#logout').addEventListener('click', ()=>{ try{ localStorage.removeItem(LS); }catch(e){} location.reload(); });
+if(KEY) load();
+</script>
+</body>
+</html>
