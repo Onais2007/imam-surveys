@@ -113,6 +113,7 @@ textarea:focus{border-color:var(--teal2);outline:none}
 .start{display:flex;justify-content:center;margin-top:20px}
 .start .btn{font-size:18px;padding:14px 36px}
 @media (max-width:620px){.axlist{grid-template-columns:1fr}}
+.opt{display:inline-block;font-family:var(--kufi);font-size:12px;font-weight:700;color:var(--teal);background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:0 10px;vertical-align:middle}
 .foot{text-align:center;font-size:13px;color:var(--mute);margin-top:30px}
 @media (max-width:620px){
   .opts{grid-template-columns:repeat(5,1fr)}
@@ -147,7 +148,7 @@ textarea:focus{border-color:var(--teal2);outline:none}
   <div id="axes"></div>
   <div class="step" id="stepLast">
   <section class="panel" id="openSec"><h2>أسئلة مفتوحة <span class="note">(اختيارية)</span></h2><div id="open"></div></section>
-  <section class="panel" id="demoSec"><h2>بيانات عامة <span class="note">(اختيارية)</span></h2><div id="demo"></div><p class="note" id="demoNote"></p></section>
+  <section class="panel" id="demoSec"><h2>بيانات عامة <span class="opt">اختيارية</span></h2><p class="note" style="margin:-4px 0 12px">يمكنك تجاوز هذين السؤالين والإرسال مباشرة.</p><div id="demo"></div><p class="note" id="demoNote"></p></section>
   <section class="panel send" id="send">
     <h2>الإرسال</h2>
     <div id="missWrap"></div>
@@ -231,7 +232,7 @@ progress();
 $('#open').innerHTML = D.open.map((q,k)=>`<label class="f" for="o${k}">${k+1}. ${esc(q)}<textarea id="o${k}" maxlength="1500"></textarea></label>`).join('');
 D.open.forEach((q,k)=>{ const el=$('#o'+k); el.value=S.o[k]||''; el.addEventListener('input',()=>{ S.o[k]=el.value; save(); }); });
 const DK=['x','y'];
-$('#demo').innerHTML = D.demo.map(([q,opts],k)=>`<div class="qt">${esc(q)}</div><div class="choice" data-k="${DK[k]}" role="radiogroup">${opts.map(o=>`<button type="button" role="radio" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('');
+$('#demo').innerHTML = D.demo.map(([q,opts],k)=>`<div class="qt">${esc(q)} <span class="opt">اختياري</span></div><div class="choice" data-k="${DK[k]}" role="radiogroup">${opts.map(o=>`<button type="button" role="radio" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('');
 document.querySelectorAll('.choice').forEach(g=>{ const k=g.dataset.k;
   const pt=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===S[k]));
   g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ S[k] = S[k]===b.dataset.v ? '' : b.dataset.v; save(); pt(); }));
