@@ -198,7 +198,7 @@ $('#again').addEventListener('click', ()=>{ try{ localStorage.removeItem(SENT); 
 /* الرسالة والمفتاح */
 const pf = D.preface;
 $('#intro').innerHTML = `<h2>رسالة إلى المعلم</h2>${pf.slice(0,-1).map((p,i)=>`<p>${i===0?'<b>':''}${esc(p)}${i===0?'</b>':''}</p>`).join('')}<p class="sig">${esc(pf[pf.length-1])}</p>
- <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>لا تطلب الصفحة اسمك ولا بريدك.</span></div>
+ <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>الاستبانة تحفظ خصوصيتك:</b> لا تطلب اسمك ولا بريدك ولا رقم جوالك، ولا تجمع أي معلومة تدل على هويتك.</span></div>
  <div class="legend">${D.scale.map((s,i)=>`<span style="background:var(--${['a5','a4','a3','a2','a1','mute'][i]})">${esc(s)}</span>`).join('')}</div>
  <p class="axlead">نقيس رضاك في سبعة محاور، لكل محور صفحة:</p>
  <ol class="axlist">${D.axes.map((a,ai)=>`<li><span class="n">${ai+1}</span>${esc(a)}<small>${D.items.filter(it=>it[0]===ai+1).length} عبارات</small></li>`).join('')}</ol>
