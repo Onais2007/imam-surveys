@@ -116,7 +116,7 @@ td .c{display:inline-block;min-width:30px;border-radius:8px;padding:1px 6px;font
   <section class="kpis">
     <div class="kpi"><div class="t">عدد المصوّتين</div><div class="v" id="kN"></div><div class="prog"><i id="kNb"></i><b id="kNt"></b></div><div class="s" id="kNs"></div></div>
     <div class="kpi"><div class="t">نسبة المشاركة من الكادر</div><div class="v" id="kP"></div><div class="s" id="kPs"></div></div>
-    <div class="kpi"><div class="t">الوقت المتبقي للتصويت</div><div class="v" id="kT" style="font-size:22px"></div><div class="s">الخميس ١٥ رجب ١٤٤٨هـ، ٥:٠٠ عصرًا</div></div>
+    <div class="kpi"><div class="t">الوقت المتبقي للتصويت</div><div class="v" id="kT" style="font-size:22px"></div><div class="s">السبت ١٧ رجب ١٤٤٨هـ، ٥:٠٠ مساءً</div></div>
     <div class="kpi"><div class="t">رسائل التأكيد</div><div class="v" id="kM"></div><div class="s" id="kMs"></div></div>
   </section>
 
@@ -269,7 +269,7 @@ setInterval(() => { if (KEY && document.visibilityState === 'visible') load(); }
 $('#rf').addEventListener('click', load);
 $('#cp').addEventListener('click', async () => {
   if (!D) return;
-  const txt = 'تذكير بالتصويت على شعار المدرسة الجديد (آخر موعد الخميس ٥ عصرًا):\nhttps://onais2007.github.io/imam-surveys/logo-vote/\n\nلم يصوّت بعد:\n' + D.notVoted.map(x => '- ' + x).join('\n');
+  const txt = 'تذكير بالتصويت على شعار المدرسة الجديد (آخر موعد السبت ٥ مساءً):\nhttps://onais2007.github.io/imam-surveys/logo-vote/\n\nلم يصوّت بعد:\n' + D.notVoted.map(x => '- ' + x).join('\n');
   try { await navigator.clipboard.writeText(txt); $('#cp').textContent = 'نُسخت ✓'; } catch(e) { prompt('انسخ النص:', txt); }
   setTimeout(() => $('#cp').textContent = 'نسخ الأسماء للتذكير', 2500);
 });
